@@ -10,3 +10,8 @@ Cases where generated code or config was wrong and was corrected. Format: **what
 6. **Test written against assumed data order:** app tests looked for `billing-sync` on page 1, but the table sorts by last used, which puts it on page 2 → retargeted the test. *Lesson: a failing test can be the test's fault; work out which before "fixing" the product.*
 7. **TanStack Table v9** was installed by default with an unfamiliar API → pinned v8 rather than generate code against an API that couldn't be verified (decision D7).
 8. **Pinned a version in `package.json` without reinstalling** → the lockfile kept the old range, so the first CI run failed at `pnpm install --frozen-lockfile` → regenerated the lockfile and verified with a local frozen install. *Lesson: reproduce CI's exact install command locally before pushing.*
+
+### 9. Unhandled rejection from skipped View Transitions (CI only)
+- **What:** The toast queue's `wrapUpdate` called `document.startViewTransition()` and ignored the returned object. When two toast updates overlap, the browser skips the first transition and rejects its `ready`/`finished` promises with `AbortError`.
+- **Why it mattered:** All 82 tests passed, but Vitest failed the CI run on the unhandled rejection. It only surfaced on the faster CI runner, so it would have stayed hidden locally.
+- **Fix:** Attach no-op handlers to `transition.ready` and `transition.finished`. A skipped transition is expected behavior, and the DOM update still runs.

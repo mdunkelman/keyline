@@ -25,7 +25,11 @@ export const toastQueue = new ToastQueue<ToastData>({
   // Animate with the View Transitions API where available.
   wrapUpdate(fn) {
     if ('startViewTransition' in document) {
-      document.startViewTransition(() => flushSync(fn))
+      const transition = document.startViewTransition(() => flushSync(fn))
+      // A newer toast update skips the running transition, which rejects
+      // `ready`/`finished`. That's expected, not an error: the DOM update still runs.
+      transition.ready.catch(() => {})
+      transition.finished.catch(() => {})
     } else {
       fn()
     }
