@@ -96,7 +96,7 @@ export function SelectItem({ className, children, description, ...props }: Selec
       textValue={textValue}
       className={composeClassName(
         className,
-        'group flex cursor-default items-start gap-2 rounded-md py-1.5 pl-2 pr-2 text-sm text-fg outline-none ' +
+        'group flex cursor-default items-start gap-2 rounded-sm py-1.5 pl-2 pr-2 text-sm text-fg outline-none ' +
           'data-[focused]:bg-surface-hover data-[disabled]:text-fg-disabled',
       )}
     >

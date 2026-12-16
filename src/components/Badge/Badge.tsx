@@ -13,7 +13,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const tones: Record<BadgeTone, string> = {
   neutral: 'bg-neutral-subtle text-neutral-text border-neutral-line',
-  accent: 'bg-accent-subtle text-accent-text border-accent-line',
+  accent: 'bg-surface text-fg border-accent',
   success: 'bg-success-subtle text-success-text border-success-line',
   warning: 'bg-warning-subtle text-warning-text border-warning-line',
   danger: 'bg-danger-subtle text-danger-text border-danger-line',

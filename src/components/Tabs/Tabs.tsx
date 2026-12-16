@@ -49,7 +49,7 @@ export function Tab({ className, children, count, ...props }: TabProps) {
     >
       {children}
       {count !== undefined && (
-        <span className="rounded-xs bg-neutral-subtle px-1 font-mono text-2xs text-fg-muted group-data-[selected]:bg-accent-subtle group-data-[selected]:text-accent-text">
+        <span className="rounded-xs bg-neutral-subtle px-1 font-mono text-2xs text-fg-muted group-data-[selected]:bg-accent group-data-[selected]:text-on-accent">
           {count}
         </span>
       )}

@@ -105,7 +105,7 @@ export function IdentityDetailPage({ id, tab = 'overview' }: { id: string; tab?:
 function Card({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
   return (
     <section className={`rounded-lg border border-line bg-surface ${className}`} aria-label={title}>
-      <h2 className="border-b border-line px-4 py-2.5 font-mono text-2xs uppercase tracking-label text-fg-muted">{title}</h2>
+      <h2 className="border-b border-line px-4 py-2.5 text-sm font-semibold text-fg">{title}</h2>
       <div className="p-4">{children}</div>
     </section>
   )
@@ -124,6 +124,8 @@ function Overview({ identity }: { identity: Identity }) {
             aria-label="Copy identity ID"
             size="sm"
             icon={<Copy />}
+            // Negative margin keeps the 28px button inside the 20px row rhythm.
+            className="-my-1"
             onPress={() => {
               void navigator.clipboard?.writeText(identity.id)
               toast({ title: 'Copied identity ID', description: identity.id })
@@ -163,11 +165,11 @@ function Overview({ identity }: { identity: Identity }) {
       </Card>
       <div className="flex flex-col gap-4">
         <Card title="Usage · last 24h">
-          <p className="text-3xl font-semibold tabular-nums tracking-tight">{compactNumber(identity.requestsLast24h)}</p>
+          <p className="text-xl font-semibold tabular-nums tracking-tight">{compactNumber(identity.requestsLast24h)}</p>
           <p className="text-xs text-fg-muted">authenticated requests</p>
         </Card>
         <Card title="Access">
-          <p className="text-3xl font-semibold tabular-nums tracking-tight">{identity.scopes.length}</p>
+          <p className="text-xl font-semibold tabular-nums tracking-tight">{identity.scopes.length}</p>
           <p className="text-xs text-fg-muted">scopes granted{sensitive.length ? `, ${sensitive.length} sensitive` : ''}</p>
           {sensitive.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1">
