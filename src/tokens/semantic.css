@@ -1,0 +1,225 @@
+/*
+ * Keyline — semantic tokens.
+ *
+ * Declared inside Tailwind's @theme so each token becomes a utility
+ * (e.g. --color-surface → bg-surface, --color-fg-muted → text-fg-muted).
+ * Light values live in @theme; [data-theme="dark"] re-points the same
+ * names, so components never need a `dark:` variant.
+ *
+ * Tailwind's default palette, radii and type scale are cleared so that
+ * only Keyline tokens are available — hardcoded colors can't sneak in.
+ */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Surfaces */
+  --color-canvas: var(--kl-graphite-50);
+  --color-chrome: var(--kl-graphite-50);
+  --color-surface: var(--kl-graphite-0);
+  --color-surface-sunken: var(--kl-graphite-25);
+  --color-surface-raised: var(--kl-graphite-0);
+  --color-surface-hover: var(--kl-graphite-100);
+  --color-surface-pressed: var(--kl-graphite-150);
+  --color-field: var(--kl-graphite-0);
+  --color-overlay: rgb(17 17 16 / 0.4);
+  --color-inverse: var(--kl-graphite-900);
+
+  /* Foreground */
+  --color-fg: var(--kl-graphite-950);
+  --color-fg-muted: var(--kl-graphite-650);
+  --color-fg-subtle: var(--kl-graphite-550); /* ≥4.5:1 on canvas, surface, sunken */
+  --color-fg-disabled: var(--kl-graphite-400);
+  --color-fg-inverse: var(--kl-graphite-50);
+
+  /* Lines */
+  --color-line: var(--kl-graphite-150);
+  --color-line-strong: var(--kl-graphite-200);
+  --color-line-input: var(--kl-graphite-450); /* ≥3:1 against field (WCAG 1.4.11) */
+
+  /* Brand accent (amber). Text on the fill is dark. */
+  --color-accent: var(--kl-amber-500);
+  --color-accent-hover: var(--kl-amber-400);
+  --color-accent-pressed: var(--kl-amber-600);
+  --color-on-accent: var(--kl-graphite-1000);
+  --color-accent-subtle: var(--kl-amber-50);
+  --color-accent-line: var(--kl-amber-300);
+  --color-accent-text: var(--kl-amber-800);
+
+  /* Focus: ink on light surfaces (amber fails 3:1 on white) */
+  --color-focus: var(--kl-graphite-950);
+
+  /* Status */
+  --color-success-subtle: var(--kl-green-50);
+  --color-success-line: var(--kl-green-200);
+  --color-success-text: var(--kl-green-700);
+  --color-success-solid: var(--kl-green-600);
+
+  --color-warning-subtle: var(--kl-orange-50);
+  --color-warning-line: var(--kl-orange-200);
+  --color-warning-text: var(--kl-orange-700);
+  --color-warning-solid: var(--kl-orange-500);
+
+  --color-danger-subtle: var(--kl-red-50);
+  --color-danger-line: var(--kl-red-200);
+  --color-danger-text: var(--kl-red-700);
+  --color-danger-solid: var(--kl-red-600);
+  --color-danger-solid-hover: var(--kl-red-700);
+  --color-on-danger: var(--kl-graphite-0);
+
+  --color-info-subtle: var(--kl-blue-50);
+  --color-info-line: var(--kl-blue-200);
+  --color-info-text: var(--kl-blue-700);
+  --color-info-solid: var(--kl-blue-600);
+
+  --color-neutral-subtle: var(--kl-graphite-100);
+  --color-neutral-line: var(--kl-graphite-200);
+  --color-neutral-text: var(--kl-graphite-700);
+
+  /* Typography */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  --text-2xs: 0.6875rem; /* 11px — mono labels, table headers */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem; /* 12px — meta, badges */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem; /* 13px — default UI text */
+  --text-sm--line-height: 1.25rem;
+  --text-md: 0.875rem; /* 14px — reading text */
+  --text-md--line-height: 1.375rem;
+  --text-lg: 1rem; /* 16px — section titles */
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem; /* 20px — dialog titles */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem; /* 24px — page titles */
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem; /* 32px — display */
+  --text-3xl--line-height: 2.5rem;
+
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.06em;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgb(17 17 16 / 0.06);
+  --shadow-sm: 0 1px 3px rgb(17 17 16 / 0.08), 0 1px 2px -1px rgb(17 17 16 / 0.06);
+  --shadow-md: 0 8px 24px -6px rgb(17 17 16 / 0.16), 0 2px 6px -2px rgb(17 17 16 / 0.08);
+  --shadow-lg: 0 24px 48px -12px rgb(17 17 16 / 0.28), 0 4px 12px -4px rgb(17 17 16 / 0.1);
+  /* Tactile highlight on filled controls */
+  --shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  --shadow-control-subtle: 0 1px 1px rgb(17 17 16 / 0.04), inset 0 -1px 0 rgb(17 17 16 / 0.04);
+
+  /* Breakpoints (Tailwind defaults kept for sm–2xl; one compact step added) */
+  --breakpoint-xs: 30rem;
+
+  /* Motion */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop-in: kl-pop-in 140ms var(--ease-out-quint);
+  --animate-pop-out: kl-fade-out 100ms ease-in forwards;
+  --animate-fade-in: kl-fade-in 160ms ease-out;
+  --animate-dialog-in: kl-dialog-in 200ms var(--ease-out-quint);
+  --animate-drawer-in: kl-drawer-in 240ms var(--ease-out-quint);
+  --animate-shimmer: kl-shimmer 1.6s ease-in-out infinite;
+
+  @keyframes kl-pop-in {
+    from { opacity: 0; transform: translateY(-2px) scale(0.98); }
+  }
+  @keyframes kl-fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes kl-fade-out {
+    to { opacity: 0; }
+  }
+  @keyframes kl-dialog-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  }
+  @keyframes kl-drawer-in {
+    from { transform: translateX(100%); }
+  }
+  @keyframes kl-shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: var(--kl-graphite-1000);
+  --color-chrome: var(--kl-graphite-1000);
+  --color-surface: var(--kl-graphite-925);
+  --color-surface-sunken: var(--kl-graphite-950);
+  --color-surface-raised: var(--kl-graphite-900);
+  --color-surface-hover: var(--kl-graphite-850);
+  --color-surface-pressed: var(--kl-graphite-800);
+  --color-field: var(--kl-graphite-950);
+  --color-overlay: rgb(0 0 0 / 0.6);
+  --color-inverse: var(--kl-graphite-100);
+
+  --color-fg: var(--kl-graphite-100);
+  --color-fg-muted: var(--kl-graphite-400);
+  --color-fg-subtle: var(--kl-graphite-450);
+  --color-fg-disabled: var(--kl-graphite-600);
+  --color-fg-inverse: var(--kl-graphite-950);
+
+  --color-line: var(--kl-graphite-850);
+  --color-line-strong: var(--kl-graphite-800);
+  --color-line-input: var(--kl-graphite-600);
+
+  --color-accent: var(--kl-amber-400);
+  --color-accent-hover: var(--kl-amber-300);
+  --color-accent-pressed: var(--kl-amber-500);
+  --color-on-accent: var(--kl-graphite-1000);
+  --color-accent-subtle: var(--kl-amber-950);
+  --color-accent-line: var(--kl-amber-800);
+  --color-accent-text: var(--kl-amber-300);
+
+  --color-focus: var(--kl-amber-400);
+
+  --color-success-subtle: var(--kl-green-950);
+  --color-success-line: var(--kl-green-800);
+  --color-success-text: var(--kl-green-300);
+  --color-success-solid: var(--kl-green-500);
+
+  --color-warning-subtle: var(--kl-orange-950);
+  --color-warning-line: var(--kl-orange-800);
+  --color-warning-text: var(--kl-orange-300);
+  --color-warning-solid: var(--kl-orange-400);
+
+  --color-danger-subtle: var(--kl-red-950);
+  --color-danger-line: var(--kl-red-800);
+  --color-danger-text: var(--kl-red-300);
+  --color-danger-solid: var(--kl-red-600);
+  --color-danger-solid-hover: var(--kl-red-500);
+  --color-on-danger: var(--kl-graphite-0);
+
+  --color-info-subtle: var(--kl-blue-950);
+  --color-info-line: var(--kl-blue-800);
+  --color-info-text: var(--kl-blue-300);
+  --color-info-solid: var(--kl-blue-400);
+
+  --color-neutral-subtle: var(--kl-graphite-850);
+  --color-neutral-line: var(--kl-graphite-800);
+  --color-neutral-text: var(--kl-graphite-300);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 0 0 1px rgb(255 255 255 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.05), 0 32px 64px -16px rgb(0 0 0 / 0.8);
+  --shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(0 0 0 / 0.2);
+  --shadow-control-subtle: inset 0 1px 0 rgb(255 255 255 / 0.03);
+}

@@ -1,28 +1,33 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
-import path from 'node:path';
-import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
-import { playwright } from '@vitest/browser-playwright';
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
+import { playwright } from '@vitest/browser-playwright'
+
+// Use a preinstalled Chromium when one is available (cloud dev container);
+// otherwise Playwright's own download is used (e.g. CI after `playwright install`).
+const localChromium = '/opt/pw-browsers/chromium'
+const launchOptions = existsSync(localChromium) ? { executablePath: localChromium } : {}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  // GitHub Pages serves the site from /<repo>/; the deploy workflow sets BASE_PATH.
+  base: process.env.BASE_PATH ?? '/',
+  plugins: [react(), tailwindcss()],
   test: {
     projects: [
       {
         extends: true,
-        plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
-        ],
+        plugins: [storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') })],
         test: {
           name: 'storybook',
           browser: {
             enabled: true,
             headless: true,
-            provider: playwright({}),
+            provider: playwright({ launchOptions }),
             instances: [{ browser: 'chromium' }],
           },
         },
