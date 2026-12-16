@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visual direction exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ---------- Exploration page shell (deliberately neutral) ---------- */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: #e9e9e7; color: #1d1d1b; }
+  .page { max-width: 1360px; margin: 0 auto; padding: 40px 32px 80px; }
+  .page > header h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .page > header p { margin: 0; color: #5d5d58; max-width: 760px; }
+  .direction { margin-top: 56px; }
+  .direction > .intro { display: grid; grid-template-columns: 280px 1fr; gap: 32px; margin-bottom: 20px; }
+  .direction .letter { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #77776f; }
+  .direction h2 { margin: 2px 0 6px; font-size: 22px; }
+  .direction .intro p { margin: 0 0 8px; color: #45453f; }
+  .direction .traits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .direction .traits span { font-size: 12px; background: #dcdcd8; border-radius: 99px; padding: 2px 10px; color: #3b3b36; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 1100px) { .pair, .direction > .intro { grid-template-columns: 1fr; } }
+  .notes { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .notes h3 { margin: 0 0 12px; font-size: 18px; }
+  .notes table { border-collapse: collapse; width: 100%; background: #f6f6f4; border-radius: 8px; overflow: hidden; }
+  .notes td, .notes th { text-align: left; padding: 10px 12px; border-bottom: 1px solid #dcdcd8; vertical-align: top; font-size: 13px; }
+  .notes th { background: #dededa; font-weight: 600; }
+
+  /* ---------- Shared specimen markup, styled entirely by tokens ---------- */
+  .ds {
+    font-family: var(--font); color: var(--text); background: var(--bg);
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--frame);
+    font-size: var(--fs-body); line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ds .mono { font-family: var(--mono); font-size: .92em; }
+  .ds .muted { color: var(--text-muted); }
+
+  .spec { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 18px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .spec .aa { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: var(--tracking-display); }
+  .spec .fontnames { font-size: 11px; color: var(--text-muted); margin-top: 6px; font-family: var(--mono); }
+  .swatches { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .ramp { display: flex; height: 18px; border-radius: var(--radius-sm); overflow: hidden; }
+  .ramp span { flex: 1; }
+  .chips { display: flex; gap: 6px; }
+  .chips span { width: 34px; height: 18px; border-radius: var(--radius-sm); }
+
+  .topbar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; background: var(--chrome); border-bottom: 1px solid var(--border); font-size: 13px; }
+  .logo { width: 18px; height: 18px; border-radius: var(--logo-radius); background: var(--accent); position: relative; }
+  .logo::after { content: ""; position: absolute; inset: 5px; border-radius: inherit; background: var(--chrome); }
+  .wordmark { font-weight: 600; letter-spacing: var(--tracking-display); }
+  .sep { color: var(--border-strong); }
+  .crumbs { color: var(--text-muted); }
+  .crumbs b { color: var(--text); font-weight: 500; }
+  .spacer { flex: 1; }
+  .kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text-muted); }
+  .avatar { width: 24px; height: 24px; border-radius: 99px; background: var(--surface-sunken); border: 1px solid var(--border); display: grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--text-muted); }
+
+  .body { padding: 20px; }
+  .pagehead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+  .eyebrow { font-size: 11px; font-weight: 500; text-transform: var(--eyebrow-case); letter-spacing: var(--eyebrow-tracking); color: var(--text-muted); font-family: var(--eyebrow-font); }
+  .pagehead h3 { margin: 2px 0 2px; font-size: var(--fs-title); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.2; }
+  .pagehead p { margin: 0; font-size: 13px; }
+  .actions { display: flex; gap: 8px; }
+
+  .btn { font: inherit; font-size: 13px; font-weight: 500; height: var(--control-h); padding: 0 12px; border-radius: var(--radius); border: 1px solid transparent; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--btn-shadow); }
+  .btn.secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); box-shadow: var(--btn-shadow-subtle); }
+  .btn.ghost { background: transparent; color: var(--text-muted); padding: 0 8px; }
+  .btn.danger { background: transparent; color: var(--danger-fg); border-color: var(--border-strong); }
+  .btn.focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .tabs { display: flex; gap: var(--tab-gap); border-bottom: var(--tabs-border); margin-bottom: 14px; padding: var(--tabs-pad); background: var(--tabs-bg); border-radius: var(--tabs-radius); width: var(--tabs-width); }
+  .tab { font-size: 13px; padding: var(--tab-pad); color: var(--text-muted); display: flex; align-items: center; gap: 6px; border-radius: var(--tab-radius); position: relative; font-weight: 500; }
+  .tab.active { color: var(--text); background: var(--tab-active-bg); box-shadow: var(--tab-active-shadow); }
+  .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--tab-indicator); background: var(--accent); }
+  .count { font-family: var(--mono); font-size: 11px; padding: 0 5px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--text-muted); }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .input { flex: 1; height: var(--control-h); display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: var(--radius); background: var(--field-bg); border: 1px solid var(--border-strong); color: var(--text-muted); font-size: 13px; }
+  .input.focused { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-halo); color: var(--text); }
+  .input.focused .caret { width: 1px; height: 15px; background: var(--text); margin-left: -6px; }
+  .input svg { flex: none; }
+  .select { height: var(--control-h); display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; }
+  .select .k { color: var(--text-muted); }
+  .switch { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+  .track { width: 28px; height: 16px; border-radius: 99px; background: var(--accent); position: relative; }
+  .track::after { content: ""; position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 99px; background: var(--on-accent); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--card-shadow); }
+  table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .grid th { text-align: left; font-weight: 500; color: var(--text-muted); font-size: var(--th-size); text-transform: var(--th-case); letter-spacing: var(--th-tracking); font-family: var(--th-font); padding: 0 12px; height: 32px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); }
+  .grid td { padding: 0 12px; height: var(--row-h); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .grid tr:last-child td { border-bottom: 0; }
+  .grid tr.hover td { background: var(--row-hover); }
+  .grid tr.selected td { background: var(--accent-subtle); }
+  .grid .name { font-weight: 500; }
+  .grid .id { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+  .cb { width: 14px; height: 14px; border-radius: var(--cb-radius); border: 1px solid var(--border-strong); background: var(--field-bg); display: inline-grid; place-items: center; vertical-align: middle; }
+  .cb.on { background: var(--accent); border-color: var(--accent); }
+  .cb.on::after { content: ""; width: 7px; height: 4px; border-left: 1.5px solid var(--on-accent); border-bottom: 1.5px solid var(--on-accent); transform: rotate(-45deg) translate(0.5px,-1px); }
+  .scope { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--text-muted); margin-right: 3px; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; padding: var(--badge-pad); border-radius: var(--badge-radius); line-height: 18px; }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: var(--dot-radius); background: currentColor; display: var(--badge-dot); }
+  .badge.success { background: var(--success-bg); color: var(--success-fg); }
+  .badge.warning { background: var(--warning-bg); color: var(--warning-fg); }
+  .badge.danger { background: var(--danger-bg); color: var(--danger-fg); }
+  .badge.neutral { background: var(--neutral-bg); color: var(--neutral-fg); }
+  .badge.neutral::before { display: none; }
+
+  .alert { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 10px 12px; border-radius: var(--radius); background: var(--warning-bg); color: var(--text); border: 1px solid var(--warning-border); border-left: var(--alert-stripe) solid var(--warning-fg); font-size: 13px; }
+  .alert svg { color: var(--warning-fg); flex: none; margin-top: 1px; }
+  .alert a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+
+  .footerrow { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .footerrow .left { display: flex; gap: 8px; }
+
+  /* ---------- Direction A: LEDGER ---------- */
+  .ledger {
+    --font: "IBM Plex Sans", sans-serif; --mono: "IBM Plex Mono", monospace;
+    --fs-body: 13px; --fs-title: 20px; --tracking-display: -0.01em;
+    --radius-sm: 2px; --radius: 3px; --radius-lg: 4px; --logo-radius: 1px; --cb-radius: 2px; --dot-radius: 0;
+    --control-h: 30px; --row-h: 36px;
+    --eyebrow-case: uppercase; --eyebrow-tracking: .08em; --eyebrow-font: var(--mono);
+    --th-size: 10.5px; --th-case: uppercase; --th-tracking: .07em; --th-font: var(--mono);
+    --tab-gap: 20px; --tab-pad: 8px 0 9px; --tab-radius: 0; --tabs-border: 1px solid var(--border); --tabs-pad: 0; --tabs-bg: transparent; --tabs-radius: 0; --tabs-width: auto;
+    --tab-indicator: 2px; --tab-active-bg: transparent; --tab-active-shadow: none;
+    --badge-pad: 0 6px; --badge-radius: 2px; --badge-dot: inline-block;
+    --alert-stripe: 3px;
+    --btn-shadow: none; --btn-shadow-subtle: none; --card-shadow: none;
+  }
+  .ledger[data-theme="light"] {
+    --bg: #F4F2EC; --chrome: #F4F2EC; --surface: #FFFEFB; --surface-sunken: #EEEBE3; --field-bg: #FFFEFB; --frame: #d6d2c8;
+    --border: #E3DFD5; --border-strong: #CCC6B8; --text: #1A1916; --text-muted: #6A665C;
+    --accent: #C23B12; --accent-hover: #A63010; --on-accent: #FFF8F3; --accent-subtle: #FBEDE6;
+    --focus: #C23B12; --focus-halo: rgba(194,59,18,.16); --row-hover: #F8F6F1;
+    --success-bg: #E5F0E4; --success-fg: #2C6B2F; --warning-bg: #FAF0D7; --warning-fg: #8A5A00; --warning-border: #EEDDB0;
+    --danger-bg: #F9E3DF; --danger-fg: #A32A1B; --neutral-bg: #ECE9E1; --neutral-fg: #4F4B43;
+  }
+  .ledger[data-theme="dark"] {
+    --bg: #131210; --chrome: #131210; --surface: #1B1A17; --surface-sunken: #22211D; --field-bg: #171613; --frame: #2a2824;
+    --border: #2C2A25; --border-strong: #3D3A33; --text: #EDEAE2; --text-muted: #9C978B;
+    --accent: #EE6A3C; --accent-hover: #F27E55; --on-accent: #1A0B05; --accent-subtle: #2E1C14;
+    --focus: #EE6A3C; --focus-halo: rgba(238,106,60,.22); --row-hover: #201F1B;
+    --success-bg: #1C2A1C; --success-fg: #8CCB86; --warning-bg: #2C2414; --warning-fg: #E6B54E; --warning-border: #43361b;
+    --danger-bg: #331B17; --danger-fg: #F38C79; --neutral-bg: #26241F; --neutral-fg: #BDB8AC;
+  }
+
+  /* ---------- Direction B: MERIDIAN ---------- */
+  .meridian {
+    --font: "Instrument Sans", sans-serif; --mono: "JetBrains Mono", monospace;
+    --fs-body: 14px; --fs-title: 22px; --tracking-display: -0.015em;
+    --radius-sm: 4px; --radius: 8px; --radius-lg: 12px; --logo-radius: 6px; --cb-radius: 4px; --dot-radius: 99px;
+    --control-h: 34px; --row-h: 44px;
+    --eyebrow-case: none; --eyebrow-tracking: 0; --eyebrow-font: var(--font);
+    --th-size: 12px; --th-case: none; --th-tracking: 0; --th-font: var(--font);
+    --tab-gap: 2px; --tab-pad: 5px 12px; --tab-radius: 6px; --tabs-border: 0; --tabs-pad: 3px; --tabs-radius: 9px; --tabs-width: fit-content;
+    --tab-indicator: 0; --tab-active-shadow: 0 1px 2px rgba(10,30,40,.10), 0 0 0 1px rgba(10,30,40,.04);
+    --badge-pad: 0 8px; --badge-radius: 99px; --badge-dot: inline-block;
+    --alert-stripe: 1px;
+    --btn-shadow: 0 1px 2px rgba(6,40,38,.18), inset 0 1px 0 rgba(255,255,255,.12);
+    --btn-shadow-subtle: 0 1px 2px rgba(10,30,40,.06);
+  }
+  .meridian[data-theme="light"] {
+    --bg: #F3F5F6; --chrome: #FFFFFF; --surface: #FFFFFF; --surface-sunken: #F5F7F8; --field-bg: #FFFFFF; --frame: #d3dadd;
+    --border: #E2E7EA; --border-strong: #CDD5D9; --text: #0D1B21; --text-muted: #5A6B73;
+    --accent: #0F6B62; --accent-hover: #0B5A52; --on-accent: #FFFFFF; --accent-subtle: #E4F2EF;
+    --focus: #0F6B62; --focus-halo: rgba(15,107,98,.18); --row-hover: #F7F9FA;
+    --tabs-bg: #E9EEF0; --tab-active-bg: #FFFFFF;
+    --card-shadow: 0 1px 2px rgba(10,30,40,.04), 0 4px 16px -8px rgba(10,30,40,.10);
+    --success-bg: #E3F4EC; --success-fg: #11683F; --warning-bg: #FDF3DE; --warning-fg: #8C5300; --warning-border: #F4E1B8;
+    --danger-bg: #FCE8E8; --danger-fg: #B4232C; --neutral-bg: #EDF1F3; --neutral-fg: #46565D;
+  }
+  .meridian[data-theme="dark"] {
+    --bg: #0B1114; --chrome: #0F171B; --surface: #111A1E; --surface-sunken: #152025; --field-bg: #0E161A; --frame: #1f2b31;
+    --border: #1F2C33; --border-strong: #2C3D45; --text: #E5EEF0; --text-muted: #8A9CA4;
+    --accent: #34BFAA; --accent-hover: #4FD0BC; --on-accent: #04201C; --accent-subtle: #0F2A28;
+    --focus: #34BFAA; --focus-halo: rgba(52,191,170,.22); --row-hover: #142126;
+    --tabs-bg: #152025; --tab-active-bg: #22323A;
+    --card-shadow: 0 1px 0 rgba(255,255,255,.02) inset;
+    --success-bg: #0F2A1F; --success-fg: #6FD3A0; --warning-bg: #2A2112; --warning-fg: #F0B95A; --warning-border: #3f3219;
+    --danger-bg: #301417; --danger-fg: #F58A8F; --neutral-bg: #1A262C; --neutral-fg: #A9B8BE;
+  }
+
+  /* ---------- Direction C: BASALT ---------- */
+  .basalt {
+    --font: "Geist", sans-serif; --mono: "Geist Mono", monospace;
+    --fs-body: 13.5px; --fs-title: 21px; --tracking-display: -0.02em;
+    --radius-sm: 4px; --radius: 6px; --radius-lg: 8px; --logo-radius: 4px; --cb-radius: 3px; --dot-radius: 1px;
+    --control-h: 32px; --row-h: 40px;
+    --eyebrow-case: uppercase; --eyebrow-tracking: .06em; --eyebrow-font: var(--mono);
+    --th-size: 11.5px; --th-case: none; --th-tracking: 0; --th-font: var(--font);
+    --tab-gap: 4px; --tab-pad: 6px 10px 8px; --tab-radius: 0; --tabs-border: 1px solid var(--border); --tabs-pad: 0; --tabs-bg: transparent; --tabs-radius: 0; --tabs-width: auto;
+    --tab-indicator: 2px; --tab-active-bg: transparent; --tab-active-shadow: none;
+    --badge-pad: 0 6px; --badge-radius: 4px; --badge-dot: inline-block;
+    --alert-stripe: 1px;
+    --btn-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.12);
+    --btn-shadow-subtle: inset 0 -1px 0 rgba(0,0,0,.04);
+    --card-shadow: none;
+  }
+  .basalt[data-theme="light"] {
+    --bg: #F1F1EF; --chrome: #F1F1EF; --surface: #FFFFFF; --surface-sunken: #F5F5F3; --field-bg: #FFFFFF; --frame: #d2d2ce;
+    --border: #E3E3DF; --border-strong: #CFCFCA; --text: #121211; --text-muted: #62625C;
+    --accent: #E5A00D; --accent-hover: #D18F00; --on-accent: #1C1300; --accent-subtle: #FCF3DD;
+    --focus: #1C1C1A; --focus-halo: rgba(229,160,13,.28); --row-hover: #F8F8F6;
+    --success-bg: #E6F2E8; --success-fg: #1F6B35; --warning-bg: #FBF1D9; --warning-fg: #885400; --warning-border: #EFDDB0;
+    --danger-bg: #FBE6E4; --danger-fg: #B0261C; --neutral-bg: #EDEDEA; --neutral-fg: #4A4A45;
+  }
+  .basalt[data-theme="dark"] {
+    --bg: #0D0D0C; --chrome: #0D0D0C; --surface: #151514; --surface-sunken: #1A1A18; --field-bg: #121211; --frame: #262624;
+    --border: #262624; --border-strong: #363633; --text: #EDEDE9; --text-muted: #8F8F88;
+    --accent: #F2B632; --accent-hover: #F7C552; --on-accent: #1C1300; --accent-subtle: #2A2210;
+    --focus: #F2B632; --focus-halo: rgba(242,182,50,.22); --row-hover: #1B1B19;
+    --success-bg: #14261A; --success-fg: #74CF8C; --warning-bg: #2A2210; --warning-fg: #F2B632; --warning-border: #3f3317;
+    --danger-bg: #2F1513; --danger-fg: #F58B80; --neutral-bg: #1F1F1D; --neutral-fg: #B4B4AD;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Visual direction exploration</h1>
+    <p>Three directions shown on the same product screen: a service-identity list from the proposed example app. The markup is identical in every panel. Only the tokens change: font, color, radius, density, and how tabs, badges and table headers are treated. This is the same token architecture we'll build. Working names only.</p>
+  </header>
+
+  <section class="direction" data-dir="ledger">
+    <div class="intro">
+      <div><div class="letter">Direction A</div><h2>Ledger</h2>
+        <div class="traits"><span>Editorial</span><span>Dense</span><span>Hairline</span><span>Warm paper</span></div></div>
+      <div><p><b>Technical documentation meets Swiss print.</b> Warm paper neutrals, ink-black type, and one assertive vermilion signal. Near-square corners, hairline rules, uppercase mono labels. The densest of the three, and the most opinionated. It reads like an instrument panel for people who audit things.</p>
+      <p class="muted">IBM Plex Sans / Plex Mono · 2–4px radius · 36px rows · no shadows</p></div>
+    </div>
+    <div class="pair"></div>
+  </section>
+
+  <section class="direction" data-dir="meridian">
+    <div class="intro">
+      <div><div class="letter">Direction B</div><h2>Meridian</h2>
+        <div class="traits"><span>Calm</span><span>Airy</span><span>Soft elevation</span><span>Cool</span></div></div>
+      <div><p><b>Quiet confidence for long sessions.</b> Cool blue-grey neutrals and a deep pine-teal accent. It avoids the default SaaS blue and purple. Softer radii, segmented tabs, pill badges and gentle elevation. The most approachable and broadly enterprise-friendly, but also the closest to the familiar mainstream look.</p>
+      <p class="muted">Instrument Sans / JetBrains Mono · 8–12px radius · 44px rows · layered shadows</p></div>
+    </div>
+    <div class="pair"></div>
+  </section>
+
+  <section class="direction" data-dir="basalt">
+    <div class="intro">
+      <div><div class="letter">Direction C</div><h2>Basalt</h2>
+        <div class="traits"><span>Developer tool</span><span>Dark-first</span><span>Tactile</span><span>Graphite + amber</span></div></div>
+      <div><p><b>A precision tool built dark-first.</b> Graphite neutrals with an amber signal color, a nod to warning lamps and terminal cursors. Primary buttons use dark text on amber, which is unusual and recognizable. Tactile inset highlights on controls. In light mode the focus ring switches to ink because amber fails contrast on white, a deliberate accessibility trade-off.</p>
+      <p class="muted">Geist / Geist Mono · 4–8px radius · 40px rows · inset highlights, no drop shadows</p></div>
+    </div>
+    <div class="pair"></div>
+  </section>
+
+  <div class="notes">
+    <div>
+      <h3>Name candidates</h3>
+      <table>
+        <tr><th>Name</th><th>Why it might fit</th></tr>
+        <tr><td><b>Keyline</b></td><td>A layout term (the alignment lines a grid is built on) and a nod to keys and access. It ties to your IAM background without being literal.</td></tr>
+        <tr><td><b>Ledger</b></td><td>Records, audit trails, precision. Strongest with direction A.</td></tr>
+        <tr><td><b>Basalt</b></td><td>Dense, durable, a foundation material. Strongest with direction C.</td></tr>
+        <tr><td><b>Meridian</b></td><td>A reference line and calm orientation. Strongest with direction B.</td></tr>
+        <tr><td><b>Quorum</b></td><td>Consensus and governance; fits approval and access workflows.</td></tr>
+        <tr><td><b>Lattice</b></td><td>Structure and grids. It's taken by a well-known HR product, so I'd avoid it.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Example app concepts</h3>
+      <table>
+        <tr><th>Concept</th><th>What it shows off</th></tr>
+        <tr><td><b>Agent &amp; service identity console</b> (recommended)</td><td>Manage non-human identities: AI agents, service accounts, API keys. Covers scopes, credential rotation, expiry warnings and an audit log. Timely, close to your IAM experience, and it naturally uses the table, dialog, tabs, menu, switch and badges.</td></tr>
+        <tr><td><b>Workforce access admin</b></td><td>Users, groups, roles, SSO and SCIM settings. Very familiar to reviewers, but less distinctive.</td></tr>
+        <tr><td><b>Developer platform console</b></td><td>API keys, webhooks, rate limits, request logs. Strong on developer experience, but drifts toward an analytics dashboard.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<template id="specimen">
+  <div class="ds">
+    <div class="spec">
+      <div><div class="aa">Aa</div><div class="fontnames"></div></div>
+      <div class="swatches">
+        <div class="ramp"><span style="background:var(--bg)"></span><span style="background:var(--surface-sunken)"></span><span style="background:var(--border)"></span><span style="background:var(--border-strong)"></span><span style="background:var(--text-muted)"></span><span style="background:var(--text)"></span></div>
+        <div class="chips"><span style="background:var(--accent)"></span><span style="background:var(--accent-subtle)"></span><span style="background:var(--success-fg)"></span><span style="background:var(--warning-fg)"></span><span style="background:var(--danger-fg)"></span></div>
+      </div>
+    </div>
+    <div class="topbar">
+      <span class="logo"></span><span class="wordmark"></span><span class="sep">/</span>
+      <span class="crumbs">Northwind <span class="sep">/</span> Production <span class="sep">/</span> <b>Identities</b></span>
+      <span class="spacer"></span><span class="kbd">⌘K</span><span class="avatar">MD</span>
+    </div>
+    <div class="body">
+      <div class="pagehead">
+        <div><div class="eyebrow">Access</div><h3>Service identities</h3><p class="muted">Agents, service accounts and keys with access to this workspace.</p></div>
+        <div class="actions"><button class="btn secondary">Export</button><button class="btn primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New identity</button></div>
+      </div>
+      <div class="tabs"><span class="tab active">All <span class="count">24</span></span><span class="tab">Agents <span class="count">9</span></span><span class="tab">Service accounts</span><span class="tab">API keys</span></div>
+      <div class="toolbar">
+        <div class="input focused"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>scope:write<span class="caret"></span></div>
+        <div class="select"><span class="k">Status</span> Any <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <span class="switch"><span class="track"></span>Hide revoked</span>
+      </div>
+      <div class="card">
+        <table class="grid">
+          <thead><tr><th style="width:28px"><span class="cb"></span></th><th>Identity</th><th>Type</th><th>Scopes</th><th>Last used</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="cb"></span></td><td><div class="name">release-agent</div><div class="id">agt_7Hq2…x91</div></td><td><span class="badge neutral">Agent</span></td><td><span class="scope">repo:write</span><span class="scope">+2</span></td><td class="muted">4 min ago</td><td><span class="badge success">Active</span></td><td class="muted">⋯</td></tr>
+            <tr class="selected"><td><span class="cb on"></span></td><td><div class="name">billing-sync</div><div class="id">svc_3Lm0…a07</div></td><td><span class="badge neutral">Service</span></td><td><span class="scope">billing:write</span></td><td class="muted">2 h ago</td><td><span class="badge warning">Expires in 5d</span></td><td class="muted">⋯</td></tr>
+            <tr class="hover"><td><span class="cb"></span></td><td><div class="name">support-triage</div><div class="id">agt_9Vb4…k22</div></td><td><span class="badge neutral">Agent</span></td><td><span class="scope">tickets:write</span><span class="scope">+1</span></td><td class="muted">Yesterday</td><td><span class="badge success">Active</span></td><td class="muted">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td><div class="name">legacy-etl</div><div class="id">key_1Rr8…c4e</div></td><td><span class="badge neutral">API key</span></td><td><span class="scope">warehouse:write</span></td><td class="muted">93 days ago</td><td><span class="badge danger">Revoked</span></td><td class="muted">⋯</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <div>2 credentials with write scopes expire within 7 days. <a href="#">Review rotation</a></div>
+      </div>
+      <div class="footerrow">
+        <div class="left"><button class="btn secondary focus">Rotate key</button><button class="btn danger">Revoke</button></div>
+        <span class="muted" style="font-size:12px">1 selected · 1–4 of 24</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  const fonts = { ledger: "IBM Plex Sans · IBM Plex Mono", meridian: "Instrument Sans · JetBrains Mono", basalt: "Geist · Geist Mono" };
+  const names = { ledger: "Ledger", meridian: "Meridian", basalt: "Basalt" };
+  const tpl = document.getElementById("specimen");
+  document.querySelectorAll(".direction").forEach((sec) => {
+    const dir = sec.dataset.dir;
+    for (const theme of ["light", "dark"]) {
+      const node = tpl.content.firstElementChild.cloneNode(true);
+      node.classList.add(dir);
+      node.dataset.theme = theme;
+      node.querySelector(".fontnames").textContent = fonts[dir] + " — " + theme;
+      node.querySelector(".wordmark").textContent = names[dir];
+      sec.querySelector(".pair").appendChild(node);
+    }
+  });
+</script>
+</body>
+</html>
