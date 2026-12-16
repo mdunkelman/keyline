@@ -1,4 +1,4 @@
-/** Keyline mark: an amber tile with an inset keyline frame. */
+/** Keyline mark: an accent tile with an inset keyline frame. */
 export function LogoMark({ className = 'size-5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" className={className} aria-hidden>

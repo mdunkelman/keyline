@@ -30,3 +30,10 @@
 - Feedback: tinted canvases were coloring the perception of each accent. Added an **Accent only** study: one shared foundation (white surfaces, cool-neutral gray canvas `#f3f4f6`, lifted neutral charcoal `#111213` / `#1b1c1d` in dark), with Cobalt, Indigo, Iris, Spruce, Monochrome Ink and the current amber for reference. A script confirmed that only the accent family, focus and (for three options) info tokens differ between options.
 - Finding: no single info hue works with a blue or violet brand. A sweep of info hues from 180° to 350° found none that stayed ≥15 ΔE from every accent *and* from success, warning and danger; a low-chroma slate info read as the neutral badge (ΔE 5). Resolution: success, warning and danger never change; info adopts the accent hue for Cobalt, Indigo and Iris (a common pattern in blue-branded systems, and info and brand both signal neutral emphasis), and stays standard blue for Spruce and Ink.
 - The contrast audit caught Indigo's dark-mode pressed state at 3.8:1 (label on fill); lightening the dark fill fixed it. All six options now pass 21 contrast pairs in both modes.
+
+## Monochrome Ink becomes the default theme (D13)
+- Owner chose Monochrome Ink on the shared neutral foundation from the accent-only study.
+- Token architecture is now three layers: primitives (`gray`, `ink`, status ramps), a **brand layer** (`tokens/brand.css`, eight `--kl-brand-*` variables per theme) and semantic tokens. Semantic accent and focus tokens read only from the brand layer, so a future accent is a one-file change with a documented contrast contract. No component files changed.
+- Verified that the shipped CSS resolves to exactly the approved study values: all 46 color tokens in both themes, scripted against the study's generator.
+- Kept the explorations intact: the original Basalt palette is now a frozen snapshot, and the study marks Ink as the chosen option.
+- Checks: typecheck, 82/82 story tests with axe on every story (light and dark stories), Storybook build, plus screenshots of the app and key components in both modes and keyboard focus rings in both modes.

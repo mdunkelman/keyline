@@ -43,7 +43,7 @@ export function Tab({ className, children, count, ...props }: TabProps) {
         'group relative flex h-9 cursor-default items-center gap-1.5 whitespace-nowrap rounded-t-sm px-2.5 text-sm font-medium text-fg-muted outline-none transition-colors ' +
           'is-hovered:text-fg is-selected:text-fg is-disabled:text-fg-disabled ' +
           'is-focus-visible:focus-outline is-focus-visible:-outline-offset-2 ' +
-          // Selected indicator: an amber rule sitting on the list's border
+          // Selected indicator: an accent rule sitting on the list's border
           'after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded-full after:bg-transparent is-selected:after:bg-accent',
       )}
     >

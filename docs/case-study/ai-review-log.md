@@ -15,3 +15,8 @@ Cases where generated code or config was wrong and was corrected. Format: **what
 - **What:** The toast queue's `wrapUpdate` called `document.startViewTransition()` and ignored the returned object. When two toast updates overlap, the browser skips the first transition and rejects its `ready`/`finished` promises with `AbortError`.
 - **Why it mattered:** All 82 tests passed, but Vitest failed the CI run on the unhandled rejection. It only surfaced on the faster CI runner, so it would have stayed hidden locally.
 - **Fix:** Attach no-op handlers to `transition.ready` and `transition.finished`. A skipped transition is expected behavior, and the DOM update still runs.
+
+### 10. Palette study baseline silently tracked the live tokens
+- **What:** In the palette explorer, "Basalt (current)" was implemented as "no overrides", so it rendered whatever `src/tokens` held.
+- **Why it mattered:** Once Monochrome Ink shipped, the "graphite and amber" reference would have quietly turned into ink, corrupting the record the case study relies on.
+- **Fix:** Resolved the pre-change graphite and amber tokens from git history into an explicit snapshot. A check confirmed the study still renders the original amber (#e8a60c light, #f4bb2c dark).

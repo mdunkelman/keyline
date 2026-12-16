@@ -20,15 +20,16 @@
 
 Keyline is built for dense, information-rich admin interfaces where people audit, compare and change things that matter.
 
-- **Graphite and amber.** Graphite neutrals keep the interface calm. Amber marks the primary action and the current selection. Warning is a red-orange (hue ≈ 24°), kept clearly apart from the brand amber (≈ 42°).
+- **Neutral foundation, ink accent.** White surfaces on a cool-neutral gray canvas, with charcoal in dark mode. The brand accent is ink, a blue-black with no real hue, so status colors are the only hues in the interface and never compete with interactive elements. The accent lives in a small brand layer, so other accents can replace it without touching components.
 - **Dense, not cramped.** 13px base text, 32px controls, 44px rows. Geist for UI text and Geist Mono for machine values such as IDs, scopes and keys.
-- **Accessible by construction.** Behavior comes from React Aria. The tokens encode accessibility decisions too: in light mode the focus ring is ink, because amber doesn't reach 3:1 on white.
+- **Accessible by construction.** Behavior comes from React Aria. The tokens encode accessibility decisions too: every brand accent must meet a documented contrast contract (labels, accent text and the focus ring).
 
 ## Architecture
 
 ```
 src/
-  tokens/       primitives.css  → raw ramps (--kl-graphite-500)
+  tokens/       primitives.css  → raw ramps (--kl-gray-500, --kl-ink-900)
+                brand.css       → the brand accent and focus colors per theme
                 semantic.css    → purpose tokens in Tailwind @theme, with dark overrides
   components/   one folder per component: Component.tsx, Component.stories.tsx, index.ts
   lib/          cn() (clsx + tailwind-merge) and a React Aria className helper

@@ -29,7 +29,7 @@ Storybook's docgen needs the TypeScript compiler API, which TS 7 (the native por
 ## D9. Accessibility encoded in tokens
 - `fg-subtle` raised to ≥4.5:1 on every surface where text appears (was 3.5:1).
 - `line-input` raised to ≥3:1 against fields (WCAG 1.4.11; was 1.8:1). Secondary buttons use the lighter `line-strong`, because their label already identifies them.
-- Focus ring: ink in light mode, amber in dark mode.
+- Focus ring: ink in light mode, amber in dark mode. (Superseded by D13: the focus ring now follows the brand layer.)
 
 **Trade-off:** inputs have slightly heavier borders than a typical minimal SaaS look, which suits the "precision tool" direction.
 
@@ -41,3 +41,12 @@ Its accessibility behavior is the hard part: landmark region, F6 navigation, tim
 
 ## D12. Axe runs on every story; one scoped exclusion
 `a11y.test: 'error'` fails the suite on any violation. The only exclusion is `[data-live-announcer]`, React Aria's hidden announcer node, which can reference unmounted text after announcing. Excluding just that node keeps every rule active everywhere else.
+
+## D13. Monochrome Ink on a shared neutral foundation (replaces graphite and amber)
+Two palette studies (`explorations/palettes`) applied the alternatives to the real Console and components. The first found that tinted canvases colored how each accent was perceived. The second put five accents on one identical neutral foundation. The owner chose **Monochrome Ink**:
+- **Foundation:** white surfaces, a cool-neutral gray canvas (`gray-50` #f3f4f6) and a lifted neutral charcoal in dark mode (`gray-1000` #111213, `gray-925` #1b1c1d) in place of near-black. Lightness steps match the old graphite ramp, so hierarchy and contrast carry over.
+- **Accent:** ink (`ink-900` #192029 in light, `ink-100` #e3e8f0 in dark). Status colors are now the only hues, so interactive and semantic color never compete. The amber was measured at ΔE 15 from warning orange; ink sits at 45 (light) and 27 (dark).
+- **Brand layer:** `tokens/brand.css` defines `--kl-brand-*` (accent, hover, pressed, on-accent, subtle, line, text, focus) per theme, and semantic tokens read only from it. A new accent replaces that file, or scopes a variant under a selector, and must meet the contrast contract documented there.
+- **Status colors unchanged.** Info stays standard blue.
+
+**Trade-off:** selection and the accent badge are gray, so brand recognition moves to the logo, type and layout. Accent-subtle (selected rows) is quieter than hover; to revisit in the styling review.

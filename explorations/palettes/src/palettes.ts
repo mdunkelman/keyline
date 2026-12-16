@@ -32,7 +32,7 @@ export interface Palette extends Omit<PaletteSpec, 'neutral' | 'accent' | 'statu
   study: Study
   /** Info deliberately shares the accent's hue, so brand/info distance is not a defect. */
   infoSharesAccent?: boolean
-  /** null = the live Keyline tokens, untouched. */
+  /** null = the live Keyline tokens, untouched (no palette currently uses this). */
   light: Tokens | null
   dark: Tokens | null
   /** Four representative colors per mode, for the picker. */
@@ -326,8 +326,9 @@ const accentSpecs: PaletteSpec[] = [
   {
     id: 'a-ink',
     name: 'Monochrome Ink',
-    mood: 'No brand hue: primary actions are solid ink.',
+    mood: 'No brand hue: primary actions are solid ink. Chosen as the default (D13).',
     notes: [
+      'Selected as Keyline\'s default theme. These are the values that now ship in src/tokens.',
       'Status colors become the only hues in the product, which makes problems stand out in dense screens.',
       'The largest separation from every status color in the set.',
       'Watch: selection and the "accent" badge become gray, so brand recognition moves to the logo and type.',
@@ -337,8 +338,8 @@ const accentSpecs: PaletteSpec[] = [
   },
   {
     id: 'a-amber',
-    name: 'Amber (current accent)',
-    mood: "Today's amber on the same neutral foundation, for reference.",
+    name: 'Amber (original accent)',
+    mood: 'The original amber on the same neutral foundation, for reference.',
     notes: [
       'Isolates the accent from the warm graphite: compare it with the options above on identical ground.',
       'It still sits close to the warning orange (ΔE ≈ 15), which is the issue this study is trying to solve.',
@@ -353,11 +354,14 @@ export const palettes: Palette[] = [
   {
     study: 'tinted',
     id: 'basalt',
-    name: 'Basalt (current)',
-    mood: 'Warm graphite with an amber accent. The live tokens, for reference.',
-    notes: ['The current direction, untouched: compare every option against it.'],
-    light: null,
-    dark: null,
+    name: 'Basalt (original)',
+    mood: 'Warm graphite with an amber accent: the original direction, for reference.',
+    notes: [
+      'The original Keyline tokens, frozen here when the system moved to Monochrome Ink (decision D13).',
+    ],
+    // Snapshot of the graphite and amber tokens before D13, resolved to hex.
+    light: { 'canvas': '#f4f4f2', 'chrome': '#f4f4f2', 'surface': '#ffffff', 'surface-sunken': '#fafaf9', 'surface-raised': '#ffffff', 'surface-hover': '#ededea', 'surface-pressed': '#e4e4e0', 'field': '#ffffff', 'inverse': '#1c1c1b', 'fg': '#111110', 'fg-muted': '#5c5c55', 'fg-subtle': '#6e6e67', 'fg-disabled': '#a1a19a', 'fg-inverse': '#f4f4f2', 'line': '#e4e4e0', 'line-strong': '#d8d8d3', 'line-input': '#8f8f88', 'accent': '#e8a60c', 'accent-hover': '#f4bb2c', 'accent-pressed': '#c48a06', 'on-accent': '#0b0b0a', 'accent-subtle': '#fff9e8', 'accent-line': '#f8cd55', 'accent-text': '#6a4b07', 'focus': '#111110', 'success-subtle': '#eff8f1', 'success-line': '#b2dfbd', 'success-text': '#1b6336', 'success-solid': '#237c43', 'warning-subtle': '#fff3eb', 'warning-line': '#fbc49e', 'warning-text': '#983f0a', 'warning-solid': '#e0651a', 'danger-subtle': '#fef2f1', 'danger-line': '#f8c0ba', 'danger-text': '#982b20', 'danger-solid': '#bd3729', 'danger-solid-hover': '#982b20', 'on-danger': '#ffffff', 'info-subtle': '#eff5fe', 'info-line': '#bcd3f7', 'info-text': '#264f96', 'info-solid': '#2e62bd', 'neutral-subtle': '#ededea', 'neutral-line': '#d8d8d3', 'neutral-text': '#4b4b46' },
+    dark: { 'canvas': '#0b0b0a', 'chrome': '#0b0b0a', 'surface': '#161615', 'surface-sunken': '#111110', 'surface-raised': '#1c1c1b', 'surface-hover': '#262624', 'surface-pressed': '#303030', 'field': '#111110', 'inverse': '#ededea', 'fg': '#ededea', 'fg-muted': '#a1a19a', 'fg-subtle': '#8f8f88', 'fg-disabled': '#66665f', 'fg-inverse': '#111110', 'line': '#262624', 'line-strong': '#303030', 'line-input': '#66665f', 'accent': '#f4bb2c', 'accent-hover': '#f8cd55', 'accent-pressed': '#e8a60c', 'on-accent': '#0b0b0a', 'accent-subtle': '#241b07', 'accent-line': '#6a4b07', 'accent-text': '#f8cd55', 'focus': '#f4bb2c', 'success-subtle': '#0b1d12', 'success-line': '#164829', 'success-text': '#84cd99', 'success-solid': '#349b57', 'warning-subtle': '#27130a', 'warning-line': '#6d2e0a', 'warning-text': '#f8a066', 'warning-solid': '#f2833a', 'danger-subtle': '#27100e', 'danger-line': '#6c2019', 'danger-text': '#f39a90', 'danger-solid': '#bd3729', 'danger-solid-hover': '#dc4c3c', 'on-danger': '#ffffff', 'info-subtle': '#0e192c', 'info-line': '#1e3b6c', 'info-text': '#8fb5f1', 'info-solid': '#6799ea', 'neutral-subtle': '#262624', 'neutral-line': '#303030', 'neutral-text': '#c2c2bc' },
     swatches: {
       light: ['#f4f4f2', '#111110', '#fff9e8', '#e8a60c'],
       dark: ['#0b0b0a', '#161615', '#241b07', '#f4bb2c'],
@@ -377,7 +381,7 @@ export const studies: { id: Study; label: string; intro: string }[] = [
     id: 'tinted',
     label: 'Full palettes',
     intro:
-      '7 alternatives to the current graphite and amber, each with its own tinted neutrals. Only color tokens change; type, spacing and anatomy are identical.',
+      '7 alternatives to the original graphite and amber, each with its own tinted neutrals. Only color tokens change; type, spacing and anatomy are identical.',
   },
 ]
 

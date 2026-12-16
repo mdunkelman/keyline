@@ -53,14 +53,16 @@ const groups: { title: string; description: string; tokens: [string, string][] }
     ],
   },
   {
-    title: 'Accent (amber)',
-    description: 'The brand signal, used sparingly: primary actions, selection, active tab. Text on an amber fill is always dark.',
+    title: 'Accent (Monochrome Ink)',
+    description:
+      'The brand signal: primary actions, selection, active tab and focus. Ink has no hue, so status colors are the only hues in the product. Values come from the brand layer (brand.css), so another accent can replace it without touching components.',
     tokens: [
       ['accent', 'Primary button, selected checkbox'],
       ['accent-hover', 'Hover'],
+      ['on-accent', 'Label on an accent fill'],
       ['accent-subtle', 'Selected row background'],
-      ['accent-text', 'Amber-colored text that passes contrast'],
-      ['focus', 'Focus ring (ink in light, amber in dark)'],
+      ['accent-text', 'Accent-colored text that passes contrast'],
+      ['focus', 'Focus ring (ink in light, near-white in dark)'],
     ],
   },
 ]
@@ -73,10 +75,11 @@ export const Tokens = meta.story({
     return (
       <div className="flex flex-col gap-10 p-10">
         <PageHeader eyebrow="Foundations" title="Color">
-          Two tiers. <strong className="font-medium text-fg">Primitive</strong> ramps (graphite, amber, orange, red, green, blue)
-          hold raw values. <strong className="font-medium text-fg">Semantic</strong> tokens name a purpose and point at a
-          primitive, and the dark theme re-points them. Components only use semantic tokens, and Tailwind's default palette is
-          disabled so raw colors can't be used by accident. Toggle the theme in the toolbar.
+          Three layers. <strong className="font-medium text-fg">Primitive</strong> ramps (gray, ink, orange, red, green, blue)
+          hold raw values. A small <strong className="font-medium text-fg">brand</strong> layer picks the accent and focus
+          colors for each theme. <strong className="font-medium text-fg">Semantic</strong> tokens name a purpose and point at a
+          primitive or the brand layer, and the dark theme re-points them. Components only use semantic tokens, and Tailwind's
+          default palette is disabled so raw colors can't be used by accident. Toggle the theme in the toolbar.
         </PageHeader>
         {groups.map((g) => (
           <Section key={g.title} title={g.title} description={g.description}>
@@ -87,7 +90,7 @@ export const Tokens = meta.story({
         ))}
         <Section
           title="Status"
-          description="Each status has a subtle background, a line, text that passes AA on its background, and a solid fill. Warning is a red-orange (hue ≈ 24°), kept clearly apart from the brand amber (hue ≈ 42°)."
+          description="Each status has a subtle background, a line, text that passes AA on its background, and a solid fill. With an ink accent, these are the only hues in the interface, so status always stands out from interactive elements."
         >
           <div className="grid grid-cols-5 gap-3">
             {status.map((s) => (
@@ -104,13 +107,15 @@ export const Tokens = meta.story({
         </Section>
         <Section title="Primitive ramps" description="Raw values. Never referenced by components.">
           <div className="flex flex-col gap-2">
-            {(['graphite', 'amber', 'orange', 'red', 'green', 'blue'] as const).map((ramp) => (
+            {(['gray', 'ink', 'orange', 'red', 'green', 'blue'] as const).map((ramp) => (
               <div key={ramp} className="flex items-center gap-3">
                 <code className="w-20 font-mono text-xs text-fg-muted">{ramp}</code>
                 <div className="flex flex-1 overflow-hidden rounded-md border border-line">
-                  {(ramp === 'graphite'
+                  {(ramp === 'gray'
                     ? [0, 25, 50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 925, 950, 1000]
-                    : [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+                    : ramp === 'ink'
+                      ? [25, 50, 100, 200, 300, 400, 550, 700, 850, 900, 950, 1000]
+                      : [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
                   ).map((step) => (
                     <span key={step} title={`--kl-${ramp}-${step}`} className="h-8 flex-1" style={{ background: `var(--kl-${ramp}-${step})` }} />
                   ))}

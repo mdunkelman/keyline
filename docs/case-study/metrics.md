@@ -9,6 +9,8 @@
 | Test result | 82 / 82 passing (run twice in a row with no flakes) |
 | A11y issues found and fixed | 7 (see a11y-findings.md) |
 | Semantic token declarations | 98 `--color-*` lines across light and dark |
+| Brand layer | 8 `--kl-brand-*` variables per theme; the only place an accent is defined |
+| Palette studies | 2 (7 tinted palettes; 6 accents on one shared foundation), applied to the real app and components |
 | Hardcoded hex colors in components and app | 0 |
 | Component source | ~1,440 lines (excluding stories) |
 | Example app source | ~1,700 lines |

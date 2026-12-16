@@ -4,42 +4,45 @@
  * they are consumed by semantic tokens in semantic.css.
  */
 :root {
-  /* Graphite — a faintly warm neutral ramp */
-  --kl-graphite-0: #ffffff;
-  --kl-graphite-25: #fafaf9;
-  --kl-graphite-50: #f4f4f2;
-  --kl-graphite-100: #ededea;
-  --kl-graphite-150: #e4e4e0;
-  --kl-graphite-200: #d8d8d3;
-  --kl-graphite-300: #c2c2bc;
-  --kl-graphite-400: #a1a19a;
-  --kl-graphite-450: #8f8f88;
-  --kl-graphite-500: #82827b;
-  --kl-graphite-550: #6e6e67;
-  --kl-graphite-600: #66665f;
-  --kl-graphite-650: #5c5c55;
-  --kl-graphite-700: #4b4b46;
-  --kl-graphite-800: #303030;
-  --kl-graphite-850: #262624;
-  --kl-graphite-900: #1c1c1b;
-  --kl-graphite-925: #161615;
-  --kl-graphite-950: #111110;
-  --kl-graphite-1000: #0b0b0a;
+  /* Gray: a cool-neutral ramp (OKLCH hue 255, very low chroma). Light steps fade
+   * to pure white; the dark steps are a lifted, neutral charcoal rather than near-black. */
+  --kl-gray-0: #ffffff;
+  --kl-gray-25: #f9fafb;
+  --kl-gray-50: #f3f4f6;
+  --kl-gray-100: #ebedf0;
+  --kl-gray-150: #e1e4e8;
+  --kl-gray-200: #d5d8dc;
+  --kl-gray-300: #bfc2c5;
+  --kl-gray-400: #9ea1a4;
+  --kl-gray-450: #8c8f92;
+  --kl-gray-500: #7f8285;
+  --kl-gray-550: #6b6e71;
+  --kl-gray-600: #636669;
+  --kl-gray-650: #5a5c5d;
+  --kl-gray-700: #4a4b4c;
+  --kl-gray-800: #343537;
+  --kl-gray-850: #2a2b2d;
+  --kl-gray-900: #212223;
+  --kl-gray-925: #1b1c1d;
+  --kl-gray-950: #151617;
+  --kl-gray-1000: #111213;
 
-  /* Amber — brand signal. Hue ≈ 42°, kept clear of the orange warning hue */
-  --kl-amber-50: #fff9e8;
-  --kl-amber-100: #fdf0c9;
-  --kl-amber-200: #fbe08f;
-  --kl-amber-300: #f8cd55;
-  --kl-amber-400: #f4bb2c;
-  --kl-amber-500: #e8a60c;
-  --kl-amber-600: #c48a06;
-  --kl-amber-700: #946805;
-  --kl-amber-800: #6a4b07;
-  --kl-amber-900: #3d2c08;
-  --kl-amber-950: #241b07;
+  /* Ink: the brand accent. A blue-black with a trace of chroma, so it reads as
+   * deliberate rather than as default text. Steps are named by lightness. */
+  --kl-ink-25: #f5f9fe;
+  --kl-ink-50: #f4f6f9;
+  --kl-ink-100: #e3e8f0;
+  --kl-ink-200: #cfd5dc;
+  --kl-ink-300: #c9ced5;
+  --kl-ink-400: #9a9fa5;
+  --kl-ink-550: #686f79;
+  --kl-ink-700: #4b4d51;
+  --kl-ink-850: #232426;
+  --kl-ink-900: #192029;
+  --kl-ink-950: #0e141d;
+  --kl-ink-1000: #050911;
 
-  /* Orange — warning. Hue ≈ 24°, deliberately redder than the brand amber */
+  /* Orange — warning. Hue ≈ 24° */
   --kl-orange-50: #fff3eb;
   --kl-orange-100: #fde2cd;
   --kl-orange-200: #fbc49e;

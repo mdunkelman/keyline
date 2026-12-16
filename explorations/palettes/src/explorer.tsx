@@ -235,7 +235,7 @@ function Details({ palette, tokens }: { palette: Palette; tokens: Partial<Record
       })}
       <p className="footnote">
         Values are read back from the rendered frames. ΔE is the perceptual distance in OKLab ×100: 20 or more reads as
-        clearly different. The current amber sits at about 15 from warning, the issue these studies try to fix.
+        clearly different. The original amber sits at about 15 from warning, the issue these studies try to fix.
         {palette.infoSharesAccent &&
           ' Info takes the accent hue on purpose: a blue or violet brand leaves no separate blue for info, so both read as neutral emphasis. Success, warning and danger never change.'}
       </p>

@@ -1,0 +1,38 @@
+/*
+ * Keyline — brand accent.
+ *
+ * The one layer that changes when the brand changes. Semantic accent and
+ * focus tokens read these variables, so an alternative accent means
+ * replacing this file (or scoping a variant under a selector such as
+ * [data-brand="indigo"]); components and the rest of the theme are untouched.
+ *
+ * Default: Monochrome Ink. Primary actions are solid ink, so status colors
+ * are the only hues in the product. Alternatives studied on the same
+ * neutral base live in explorations/palettes.
+ *
+ * Contract for any accent (checked in Storybook by axe and in the
+ * Foundations/Color page): on-accent ≥ 4.5:1 on accent, accent-hover and
+ * accent-pressed; accent-text ≥ 4.5:1 on surface and accent-subtle;
+ * focus ≥ 3:1 on canvas and surface.
+ */
+:root {
+  --kl-brand-accent: var(--kl-ink-900);
+  --kl-brand-accent-hover: var(--kl-ink-950);
+  --kl-brand-accent-pressed: var(--kl-ink-1000);
+  --kl-brand-on-accent: var(--kl-gray-0);
+  --kl-brand-accent-subtle: var(--kl-ink-50);
+  --kl-brand-accent-line: var(--kl-ink-300);
+  --kl-brand-accent-text: var(--kl-ink-550);
+  --kl-brand-focus: var(--kl-ink-900);
+}
+
+[data-theme="dark"] {
+  --kl-brand-accent: var(--kl-ink-100);
+  --kl-brand-accent-hover: var(--kl-ink-25);
+  --kl-brand-accent-pressed: var(--kl-ink-200);
+  --kl-brand-on-accent: var(--kl-gray-1000);
+  --kl-brand-accent-subtle: var(--kl-ink-850);
+  --kl-brand-accent-line: var(--kl-ink-700);
+  --kl-brand-accent-text: var(--kl-ink-400);
+  --kl-brand-focus: var(--kl-ink-100);
+}

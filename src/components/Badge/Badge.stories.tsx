@@ -40,9 +40,9 @@ export const Tones = meta.story({
 export const TonesDark = meta.story({ ...Tones.input, globals: { theme: 'dark' } })
 
 /**
- * The brand amber (`accent`) and the warning orange sit side by side here to
- * check they stay distinguishable. Warning is shifted toward red-orange, and
- * the text label always carries the meaning.
+ * The brand accent and the warning orange sit side by side here to check
+ * they stay distinguishable. With the ink accent the brand has no hue, so
+ * warning is the only orange; the text label always carries the meaning.
  */
 export const AccentVsWarning = meta.story({
   name: 'Accent vs. warning',
