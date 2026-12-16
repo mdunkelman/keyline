@@ -11,7 +11,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc -b",
-    "test": "vitest run"
+    "test": "vitest run",
+    "palettes": "vite --config explorations/palettes/vite.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",

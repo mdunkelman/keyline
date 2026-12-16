@@ -1,0 +1,267 @@
+import { contrast, solveL, toHex, toOklch } from './color'
+
+/**
+ * Palette study. Every palette is generated from a handful of OKLCH
+ * parameters and mapped onto Keyline's existing semantic token names, so
+ * layouts, type and component anatomy stay identical — only color changes.
+ *
+ * Neutral steps keep the exact lightness of the current graphite ramp (so
+ * hierarchy and contrast carry over); only their hue and chroma change.
+ */
+
+type Tokens = Record<string, string>
+
+export interface PaletteSpec {
+  id: string
+  name: string
+  /** One line on the character of the palette. */
+  mood: string
+  /** Why it might suit Keyline, and what to watch. */
+  notes: string[]
+  neutral: { h: number; c: number; cDark?: number }
+  accent: { h: number; c: number; l: number; dl: number; dc?: number }
+  /** Hue overrides for status ramps, to keep them clear of the accent. */
+  status?: Partial<Record<'success' | 'warning' | 'danger' | 'info', number>>
+}
+
+export interface Palette extends Omit<PaletteSpec, 'neutral' | 'accent' | 'status'> {
+  /** null = the live Keyline tokens, untouched. */
+  light: Tokens | null
+  dark: Tokens | null
+  /** Four representative colors per mode, for the picker. */
+  swatches: { light: string[]; dark: string[] }
+}
+
+// Current graphite ramp: lightness per step is reused by every palette.
+const GRAPHITE: Record<string, string> = {
+  0: '#ffffff', 25: '#fafaf9', 50: '#f4f4f2', 100: '#ededea', 150: '#e4e4e0', 200: '#d8d8d3',
+  300: '#c2c2bc', 400: '#a1a19a', 450: '#8f8f88', 500: '#82827b', 550: '#6e6e67', 600: '#66665f',
+  650: '#5c5c55', 700: '#4b4b46', 800: '#303030', 850: '#262624', 900: '#1c1c1b', 925: '#161615',
+  950: '#111110', 1000: '#0b0b0a',
+}
+
+// Current status ramps (steps used by semantic tokens only).
+const STATUS: Record<'success' | 'warning' | 'danger' | 'info', Record<number, string>> = {
+  success: { 50: '#eff8f1', 200: '#b2dfbd', 300: '#84cd99', 500: '#349b57', 600: '#237c43', 700: '#1b6336', 800: '#164829', 950: '#0b1d12' },
+  warning: { 50: '#fff3eb', 200: '#fbc49e', 300: '#f8a066', 400: '#f2833a', 500: '#e0651a', 700: '#983f0a', 800: '#6d2e0a', 950: '#27130a' },
+  danger: { 50: '#fef2f1', 200: '#f8c0ba', 300: '#f39a90', 500: '#dc4c3c', 600: '#bd3729', 700: '#982b20', 800: '#6c2019', 950: '#27100e' },
+  info: { 50: '#eff5fe', 200: '#bcd3f7', 300: '#8fb5f1', 400: '#6799ea', 600: '#2e62bd', 700: '#264f96', 800: '#1e3b6c', 950: '#0e192c' },
+}
+
+function neutralRamp({ h, c, cDark = c * 0.6 }: PaletteSpec['neutral']) {
+  const ramp: Record<string, string> = {}
+  for (const [step, hex] of Object.entries(GRAPHITE)) {
+    const { l } = toOklch(hex)
+    // Tint fades toward white (pure white stays white), so surfaces read as
+    // clean but still carry the palette's temperature.
+    const chroma = l > 0.5 ? c * Math.min(1, (1 - l) / 0.07) : cDark
+    ramp[step] = step === '0' ? '#ffffff' : toHex({ l, c: chroma, h })
+  }
+  return ramp
+}
+
+function statusRamp(tone: keyof typeof STATUS, hue?: number) {
+  const ramp = STATUS[tone]
+  if (hue === undefined) return ramp
+  return Object.fromEntries(
+    Object.entries(ramp).map(([k, hex]) => {
+      const o = toOklch(hex)
+      return [k, toHex({ ...o, h: hue })]
+    }),
+  ) as Record<number, string>
+}
+
+const pickOn = (fill: string, ink: string) => (contrast('#ffffff', fill) >= contrast(ink, fill) ? '#ffffff' : ink)
+
+function build(spec: PaletteSpec): Palette {
+  const n = neutralRamp(spec.neutral)
+  const { h, c, l, dl, dc = c } = spec.accent
+  const st = {
+    success: statusRamp('success', spec.status?.success),
+    warning: statusRamp('warning', spec.status?.warning),
+    danger: statusRamp('danger', spec.status?.danger),
+    info: statusRamp('info', spec.status?.info),
+  }
+
+  // ---------- Light ----------
+  const lFill = toHex({ l, c, h })
+  const lOn = pickOn(lFill, n[1000])
+  const lDarkText = lOn !== '#ffffff'
+  const lSubtle = toHex({ l: 0.972, c: Math.min(c * 0.22, 0.03), h })
+  const light: Tokens = {
+    canvas: n[50], chrome: n[50], surface: n[0], 'surface-sunken': n[25], 'surface-raised': n[0],
+    'surface-hover': n[100], 'surface-pressed': n[150], field: n[0], inverse: n[900],
+    fg: n[950], 'fg-muted': n[650], 'fg-subtle': n[550], 'fg-disabled': n[400], 'fg-inverse': n[50],
+    line: n[150], 'line-strong': n[200], 'line-input': n[450],
+    accent: lFill,
+    'accent-hover': toHex({ l: lDarkText ? l + 0.045 : l - 0.05, c, h }),
+    'accent-pressed': toHex({ l: lDarkText ? l - 0.06 : l - 0.1, c, h }),
+    'on-accent': lOn,
+    'accent-subtle': lSubtle,
+    'accent-line': toHex({ l: 0.85, c: c * 0.55, h }),
+    'accent-text': solveL(h, c * 0.85, [lSubtle, n[0], n[50]], 4.6, 0.62, 'darker'),
+    'success-subtle': st.success[50], 'success-line': st.success[200], 'success-text': st.success[700], 'success-solid': st.success[600],
+    'warning-subtle': st.warning[50], 'warning-line': st.warning[200], 'warning-text': st.warning[700], 'warning-solid': st.warning[500],
+    'danger-subtle': st.danger[50], 'danger-line': st.danger[200], 'danger-text': st.danger[700], 'danger-solid': st.danger[600],
+    'danger-solid-hover': st.danger[700], 'on-danger': '#ffffff',
+    'info-subtle': st.info[50], 'info-line': st.info[200], 'info-text': st.info[700], 'info-solid': st.info[600],
+    'neutral-subtle': n[100], 'neutral-line': n[200], 'neutral-text': n[700],
+  }
+  // Focus: the accent itself when it clears 3:1 on light surfaces, else ink.
+  light.focus = contrast(lFill, n[0]) >= 3 && contrast(lFill, n[50]) >= 3 ? lFill : n[950]
+
+  // ---------- Dark ----------
+  const dFill = toHex({ l: dl, c: dc, h })
+  const dOn = pickOn(dFill, n[1000])
+  const dDarkText = dOn !== '#ffffff'
+  const dSubtle = toHex({ l: 0.235, c: Math.min(dc * 0.3, 0.045), h })
+  const dark: Tokens = {
+    canvas: n[1000], chrome: n[1000], surface: n[925], 'surface-sunken': n[950], 'surface-raised': n[900],
+    'surface-hover': n[850], 'surface-pressed': n[800], field: n[950], inverse: n[100],
+    fg: n[100], 'fg-muted': n[400], 'fg-subtle': n[450], 'fg-disabled': n[600], 'fg-inverse': n[950],
+    line: n[850], 'line-strong': n[800], 'line-input': n[600],
+    accent: dFill,
+    'accent-hover': toHex({ l: dDarkText ? dl + 0.05 : dl - 0.05, c: dc, h }),
+    'accent-pressed': toHex({ l: dDarkText ? dl - 0.06 : dl - 0.1, c: dc, h }),
+    'on-accent': dOn,
+    'accent-subtle': dSubtle,
+    'accent-line': toHex({ l: 0.42, c: dc * 0.55, h }),
+    'accent-text': solveL(h, dc * 0.85, [dSubtle, n[925], n[1000]], 4.6, 0.7, 'lighter'),
+    'success-subtle': st.success[950], 'success-line': st.success[800], 'success-text': st.success[300], 'success-solid': st.success[500],
+    'warning-subtle': st.warning[950], 'warning-line': st.warning[800], 'warning-text': st.warning[300], 'warning-solid': st.warning[400],
+    'danger-subtle': st.danger[950], 'danger-line': st.danger[800], 'danger-text': st.danger[300], 'danger-solid': st.danger[600],
+    'danger-solid-hover': st.danger[500], 'on-danger': '#ffffff',
+    'info-subtle': st.info[950], 'info-line': st.info[800], 'info-text': st.info[300], 'info-solid': st.info[400],
+    'neutral-subtle': n[850], 'neutral-line': n[800], 'neutral-text': n[300],
+  }
+  dark.focus = contrast(dFill, n[1000]) >= 3 && contrast(dFill, n[925]) >= 3 ? dFill : dark['accent-text']
+
+  const { neutral: _n, accent: _a, status: _s, ...meta } = spec
+  return {
+    ...meta,
+    light,
+    dark,
+    swatches: {
+      light: [light.canvas, light.fg, light['accent-subtle'], light.accent],
+      dark: [dark.canvas, dark.surface, dark['accent-subtle'], dark.accent],
+    },
+  }
+}
+
+const specs: PaletteSpec[] = [
+  {
+    id: 'iris',
+    name: 'Ink & Iris',
+    mood: 'Cool blue-black ink with a violet-leaning iris accent.',
+    notes: [
+      'Calm and precise; violet reads as "intelligent" without the default SaaS blue.',
+      'Iris sits far from every status hue, so badges and alerts stay unambiguous.',
+      'Watch: violet is popular in AI tooling. The ink neutrals are what keep it from feeling generic.',
+    ],
+    neutral: { h: 268, c: 0.016, cDark: 0.016 },
+    accent: { h: 287, c: 0.19, l: 0.52, dl: 0.7, dc: 0.15 },
+    status: { info: 218 },
+  },
+  {
+    id: 'spruce',
+    name: 'Spruce',
+    mood: 'Sage-gray neutrals with a deep spruce teal.',
+    notes: [
+      'Quiet, trustworthy and slightly natural: suits a security product without looking like a terminal.',
+      'Spruce leans blue (≈218°); success moves to a yellower green and info to indigo.',
+      'Watch: the inherent trade-off of teal. In light mode it sits close to success green (ΔE 14); labels and icons carry the meaning, but it is the weakest separation in the set.',
+    ],
+    neutral: { h: 175, c: 0.014, cDark: 0.012 },
+    accent: { h: 218, c: 0.1, l: 0.47, dl: 0.76, dc: 0.11 },
+    status: { success: 138, info: 280 },
+  },
+  {
+    id: 'plum',
+    name: 'Plum',
+    mood: 'Mauve-tinted grays with a dusky plum accent.',
+    notes: [
+      'The most distinctive option: warm, editorial and confident, unusual for enterprise tools.',
+      'Plum leans violet (≈326°), well clear of danger red.',
+      'Watch: in dark mode the lifted plum leans pink; judge it on the Console view.',
+    ],
+    neutral: { h: 330, c: 0.014, cDark: 0.014 },
+    accent: { h: 326, c: 0.14, l: 0.45, dl: 0.72, dc: 0.14 },
+  },
+  {
+    id: 'cobalt',
+    name: 'Cobalt & Bone',
+    mood: 'Warm paper neutrals with a saturated cobalt accent.',
+    notes: [
+      'Swiss-poster contrast: the warm neutrals stop cobalt from looking like default "link blue".',
+      'Info moves to cyan so it never competes with the brand color.',
+      'Watch: the closest to familiar enterprise blue; distinctiveness depends on the warm neutrals.',
+    ],
+    neutral: { h: 80, c: 0.016, cDark: 0.008 },
+    accent: { h: 263, c: 0.21, l: 0.5, dl: 0.68, dc: 0.16 },
+    status: { info: 200 },
+  },
+  {
+    id: 'saffron',
+    name: 'Midnight Saffron',
+    mood: 'Navy-tinted neutrals with a warm saffron gold.',
+    notes: [
+      'Keeps the warmth of the current brand but trades industrial graphite for a deep, refined navy.',
+      'Saffron is pushed toward yellow (≈94°) and warning toward red-orange (≈40°), roughly doubling the brand-to-warning distance of the current amber.',
+      'Watch: yellow fills need dark text, so primary buttons read as bright and energetic.',
+    ],
+    neutral: { h: 258, c: 0.018, cDark: 0.03 },
+    accent: { h: 94, c: 0.16, l: 0.84, dl: 0.85, dc: 0.16 },
+    status: { warning: 40 },
+  },
+  {
+    id: 'lichen',
+    name: 'Lichen',
+    mood: 'Near-neutral grays with an acid chartreuse accent.',
+    notes: [
+      'Contemporary and technical with a developer-tool edge, without the dark-terminal clichés.',
+      'Accent text resolves to a deep olive in light mode so labels stay legible.',
+      'Success shifts toward teal-green so it never reads as the brand.',
+    ],
+    neutral: { h: 140, c: 0.008, cDark: 0.008 },
+    accent: { h: 124, c: 0.2, l: 0.87, dl: 0.88, dc: 0.2 },
+    status: { success: 165 },
+  },
+  {
+    id: 'ink',
+    name: 'Monochrome Ink',
+    mood: 'Cool near-neutral grays; the brand is ink itself, with no hue.',
+    notes: [
+      'The most restrained option: primary actions are solid ink, so status colors are the only hues in the product.',
+      'Maximum separation from every status color, which suits dense operational screens.',
+      'Watch: selection and the "accent" badge become gray; brand recognition moves to the logo and type.',
+    ],
+    neutral: { h: 255, c: 0.01, cDark: 0.008 },
+    accent: { h: 255, c: 0.02, l: 0.24, dl: 0.93, dc: 0.012 },
+  },
+]
+
+export const palettes: Palette[] = [
+  {
+    id: 'basalt',
+    name: 'Basalt (current)',
+    mood: 'Warm graphite with an amber accent. The live tokens, for reference.',
+    notes: ['The current direction, untouched: compare every option against it.'],
+    light: null,
+    dark: null,
+    swatches: {
+      light: ['#f4f4f2', '#111110', '#fff9e8', '#e8a60c'],
+      dark: ['#0b0b0a', '#161615', '#241b07', '#f4bb2c'],
+    },
+  },
+  ...specs.map(build),
+]
+
+/** CSS that re-points Keyline's semantic tokens. Specificity beats semantic.css in both modes. */
+export function paletteCss(p: Palette) {
+  if (!p.light || !p.dark) return ''
+  const decl = (t: Tokens) =>
+    Object.entries(t)
+      .map(([k, v]) => `--color-${k}: ${v};`)
+      .join('\n  ')
+  return `:root:root {\n  ${decl(p.light)}\n}\n:root:root[data-theme="dark"], :root [data-theme="dark"][data-theme] {\n  ${decl(p.dark)}\n}`
+}
