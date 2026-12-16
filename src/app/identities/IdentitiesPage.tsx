@@ -158,7 +158,7 @@ export function IdentitiesPage() {
           <div key={s.label} className={`flex flex-col gap-1 px-4 py-3 ${i > 0 ? 'border-line lg:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}>
             <dt className="font-mono text-2xs uppercase tracking-label text-fg-muted">{s.label}</dt>
             <dd className="flex items-baseline gap-2">
-              <span className={`text-2xl font-semibold tabular-nums tracking-tight ${s.warn ? 'text-warning-text' : ''}`}>
+              <span className={`text-xl font-semibold tabular-nums tracking-tight ${s.warn ? 'text-warning-text' : ''}`}>
                 {load.status === 'loading' ? '–' : s.value}
               </span>
               <span className="text-xs text-fg-muted">{s.hint}</span>

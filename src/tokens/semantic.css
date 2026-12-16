@@ -27,6 +27,7 @@
   --color-surface-raised: var(--kl-gray-0);
   --color-surface-hover: var(--kl-gray-100);
   --color-surface-pressed: var(--kl-gray-150);
+  --color-row-hover: var(--kl-gray-50); /* list/table rows: one step, so selection stays the stronger state */
   --color-field: var(--kl-gray-0);
   --color-overlay: rgb(17 18 19 / 0.4);
   --color-inverse: var(--kl-gray-900);
@@ -50,6 +51,7 @@
   --color-accent-pressed: var(--kl-brand-accent-pressed);
   --color-on-accent: var(--kl-brand-on-accent);
   --color-accent-subtle: var(--kl-brand-accent-subtle);
+  --color-accent-subtle-hover: var(--kl-brand-accent-subtle-hover);
   --color-accent-line: var(--kl-brand-accent-line);
   --color-accent-text: var(--kl-brand-accent-text);
 
@@ -95,9 +97,9 @@
   --text-sm--line-height: 1.25rem;
   --text-md: 0.875rem; /* 14px — reading text */
   --text-md--line-height: 1.375rem;
-  --text-lg: 1rem; /* 16px — section titles */
+  --text-lg: 1rem; /* 16px — dialog and section titles */
   --text-lg--line-height: 1.5rem;
-  --text-xl: 1.25rem; /* 20px — dialog titles */
+  --text-xl: 1.25rem; /* 20px — metrics */
   --text-xl--line-height: 1.75rem;
   --text-2xl: 1.5rem; /* 24px — page titles */
   --text-2xl--line-height: 2rem;
@@ -120,8 +122,8 @@
   --shadow-sm: 0 1px 3px rgb(17 18 19 / 0.08), 0 1px 2px -1px rgb(17 18 19 / 0.06);
   --shadow-md: 0 8px 24px -6px rgb(17 18 19 / 0.16), 0 2px 6px -2px rgb(17 18 19 / 0.08);
   --shadow-lg: 0 24px 48px -12px rgb(17 18 19 / 0.28), 0 4px 12px -4px rgb(17 18 19 / 0.1);
-  /* Tactile highlight on filled controls */
-  --shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  /* Filled controls: a flat fill with a hairline drop, no bevel */
+  --shadow-control: 0 1px 2px rgb(17 18 19 / 0.14);
   --shadow-control-subtle: 0 1px 1px rgb(17 18 19 / 0.04), inset 0 -1px 0 rgb(17 18 19 / 0.04);
 
   /* Breakpoints (Tailwind defaults kept for sm–2xl; one compact step added) */
@@ -170,6 +172,7 @@
   --color-surface-raised: var(--kl-gray-900);
   --color-surface-hover: var(--kl-gray-850);
   --color-surface-pressed: var(--kl-gray-800);
+  --color-row-hover: var(--kl-gray-900); /* lighter than surface: hover always lifts in dark */
   --color-field: var(--kl-gray-950);
   --color-overlay: rgb(0 0 0 / 0.6);
   --color-inverse: var(--kl-gray-100);
@@ -190,6 +193,7 @@
   --color-accent-pressed: var(--kl-brand-accent-pressed);
   --color-on-accent: var(--kl-brand-on-accent);
   --color-accent-subtle: var(--kl-brand-accent-subtle);
+  --color-accent-subtle-hover: var(--kl-brand-accent-subtle-hover);
   --color-accent-line: var(--kl-brand-accent-line);
   --color-accent-text: var(--kl-brand-accent-text);
 
@@ -225,6 +229,6 @@
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5);
   --shadow-md: 0 0 0 1px rgb(255 255 255 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.7);
   --shadow-lg: 0 0 0 1px rgb(255 255 255 / 0.05), 0 32px 64px -16px rgb(0 0 0 / 0.8);
-  --shadow-control: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -1px 0 rgb(0 0 0 / 0.2);
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-control-subtle: inset 0 1px 0 rgb(255 255 255 / 0.03);
 }

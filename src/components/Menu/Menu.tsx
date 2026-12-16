@@ -54,7 +54,7 @@ export function MenuItem({ icon, shortcut, isDanger, className, children, ...pro
       className={composeClassName(
         className,
         cn(
-          'group flex h-8 cursor-default items-center gap-2 rounded-md px-2 text-sm outline-none [&_svg]:size-4 [&_svg]:shrink-0',
+          'group flex h-8 cursor-default items-center gap-2 rounded-sm px-2 text-sm outline-none [&_svg]:size-4 [&_svg]:shrink-0',
           isDanger
             ? 'text-danger-text data-[focused]:bg-danger-subtle'
             : 'text-fg data-[focused]:bg-surface-hover',
@@ -85,7 +85,7 @@ export function MenuSection<T extends object>({
   return (
     <RACMenuSection {...props} className={cn('[&:not(:first-child)]:mt-1', className)}>
       {title && (
-        <Header className="px-2 pt-1.5 pb-1 font-mono text-2xs font-medium uppercase tracking-label text-fg-subtle">{title}</Header>
+        <Header className="px-2 pt-1.5 pb-1 text-xs font-medium text-fg-subtle">{title}</Header>
       )}
       {children}
     </RACMenuSection>

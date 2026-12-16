@@ -20,9 +20,10 @@
   --kl-brand-accent-hover: var(--kl-ink-950);
   --kl-brand-accent-pressed: var(--kl-ink-1000);
   --kl-brand-on-accent: var(--kl-gray-0);
-  --kl-brand-accent-subtle: var(--kl-ink-50);
+  --kl-brand-accent-subtle: var(--kl-ink-100);
+  --kl-brand-accent-subtle-hover: var(--kl-ink-200);
   --kl-brand-accent-line: var(--kl-ink-300);
-  --kl-brand-accent-text: var(--kl-ink-550);
+  --kl-brand-accent-text: var(--kl-ink-700); /* ≥4.5:1 on the ink-100 selection fill */
   --kl-brand-focus: var(--kl-ink-900);
 }
 
@@ -31,7 +32,8 @@
   --kl-brand-accent-hover: var(--kl-ink-25);
   --kl-brand-accent-pressed: var(--kl-ink-200);
   --kl-brand-on-accent: var(--kl-gray-1000);
-  --kl-brand-accent-subtle: var(--kl-ink-850);
+  --kl-brand-accent-subtle: var(--kl-gray-850);
+  --kl-brand-accent-subtle-hover: var(--kl-gray-800);
   --kl-brand-accent-line: var(--kl-ink-700);
   --kl-brand-accent-text: var(--kl-ink-400);
   --kl-brand-focus: var(--kl-ink-100);

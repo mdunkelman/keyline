@@ -24,7 +24,7 @@ export function Sidebar({ route, onNavigate }: { route: Route; onNavigate?: () =
   ]
   return (
     <div className="flex h-full flex-col gap-4 bg-chrome px-3 py-3">
-      <div className="flex h-8 items-center gap-2 px-1.5">
+      <div className="-mx-3 -mt-3 flex h-12 shrink-0 items-center gap-2 border-b border-line px-4.5">
         <LogoMark />
         <span className="text-md font-semibold tracking-tight">Keyline</span>
         <span className="ml-auto rounded-xs border border-line-strong px-1 font-mono text-2xs text-fg-muted">Console</span>
@@ -41,7 +41,7 @@ export function Sidebar({ route, onNavigate }: { route: Route; onNavigate?: () =
       </div>
 
       <nav aria-label="Main" className="flex flex-col gap-0.5">
-        <span className="px-2 pb-1 font-mono text-2xs uppercase tracking-label text-fg-muted">Access</span>
+        <span className="px-2 pb-1 text-xs font-medium text-fg-subtle">Access</span>
         {items.map((item) => {
           const active = item.match(route)
           return (

@@ -40,9 +40,9 @@ export function Checkbox({ children, description, className, ...props }: Checkbo
             )}
           >
             {isIndeterminate ? (
-              <Minus className="size-3" strokeWidth={3} />
+              <Minus className="size-3 stroke-3" />
             ) : isSelected ? (
-              <Check className="size-3" strokeWidth={3} />
+              <Check className="size-3 stroke-3" />
             ) : null}
           </span>
           {(children || description) && (

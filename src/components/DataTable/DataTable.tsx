@@ -201,8 +201,8 @@ export function DataTable<T>({
                   key={row.id}
                   aria-selected={selectable ? row.getIsSelected() : undefined}
                   className={cn(
-                    'border-b border-line transition-colors last:border-0 hover:bg-surface-sunken',
-                    row.getIsSelected() && 'bg-accent-subtle hover:bg-accent-subtle',
+                    'border-b border-line transition-colors last:border-0 hover:bg-row-hover',
+                    row.getIsSelected() && 'bg-accent-subtle hover:bg-accent-subtle-hover [&>td:first-child]:indicator-start',
                   )}
                 >
                   {selectable && (

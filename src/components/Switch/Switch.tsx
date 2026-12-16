@@ -33,7 +33,7 @@ export function Switch({ children, description, labelPosition = 'end', className
       <span
         aria-hidden
         className={
-          'relative mt-0.5 flex h-4 w-7 shrink-0 items-center rounded-full border border-line-input bg-surface-pressed px-px transition-colors duration-150 ' +
+          'relative flex h-5 w-8 shrink-0 items-center rounded-full border border-line-input bg-surface-pressed px-px transition-colors duration-150 ' +
           'group-data-[hovered]:border-fg-subtle ' +
           'group-data-[selected]:border-accent-pressed group-data-[selected]:bg-accent ' +
           'group-data-[focus-visible]:focus-outline ' +
@@ -42,7 +42,7 @@ export function Switch({ children, description, labelPosition = 'end', className
       >
         <span
           className={
-            'size-3 rounded-full bg-surface shadow-xs transition-transform duration-150 ease-out-quint ' +
+            'size-4 rounded-full bg-surface shadow-xs transition-transform duration-150 ease-out-quint ' +
             'group-data-[selected]:translate-x-3 group-data-[selected]:bg-on-accent ' +
             'group-data-[disabled]:bg-fg-disabled'
           }
