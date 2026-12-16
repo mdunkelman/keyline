@@ -15,3 +15,7 @@
 **Testing.** Every story runs in a real browser through Vitest + Playwright, with axe set to *fail* on violations. The first run had 19 failures, most of them real accessibility bugs (see `a11y-findings.md`).
 
 **App.** Keyline Console: identities list (type tabs, search, status filter, sort, selection, bulk revoke), detail page (overview, scopes as immediate switches, activity), audit log and settings. A **Demo menu** turns on slow network, failing requests or an empty workspace, so reviewers can see every loading, error and empty state.
+
+## Deploy
+- CI first failed on a lockfile mismatch, then on an unhandled `AbortError` from overlapping toast view transitions. Every test passed, but Vitest correctly treats unhandled errors as failures. Both fixed.
+- Once GitHub Pages was enabled, the deploy succeeded. Checked the live app and Storybook in a headless browser: identities load, search filters, detail/audit/settings routes and the create dialog work, dark theme persists, the Storybook sidebar order and docs render. The only console error was a root `/favicon.ico` 404 from the story iframe, fixed with `preview-head.html`.
