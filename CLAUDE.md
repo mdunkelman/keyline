@@ -48,3 +48,4 @@ After each batch, append short entries to:
 - `docs/case-study/ai-review-log.md` — when generated code was wrong, inaccessible or overbuilt: what it was, why it was a problem, and the fix.
 - `docs/case-study/metrics.md` — real numbers only (components, stories, tests, a11y results, bundle size).
 - `docs/case-study/a11y-findings.md` — each accessibility issue: how it was found and how it was fixed.
+- `docs/case-study/portfolio-brief.md` — the consolidated source for the portfolio case study. Update it after every batch: keep the [Owner]/[Claude] attribution and [Done]/[Proposed]/[Planned] status labels accurate, and add a changelog line.
