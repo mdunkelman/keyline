@@ -10,5 +10,9 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // Storybook 11 reads sidebar order from main.ts (it was `parameters.options.storySort` in preview).
+  "storySorts": [
+    { "order": ["Introduction", "Foundations", ["Color", "Typography", "Spacing & radius", "Elevation"], "Components", "Example app"] }
+  ]
 });

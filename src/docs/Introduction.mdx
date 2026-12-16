@@ -18,14 +18,17 @@ An enterprise design system for **identity, access and developer tooling** produ
 
 ## How it's built
 
-| Layer | Responsibility |
-|---|---|
-| Primitive tokens | Raw color ramps (`--kl-graphite-500`) |
-| Semantic tokens | Purpose (`--color-surface`, `--color-fg-muted`), re-pointed for dark mode |
-| Tailwind v4 `@theme` | Turns semantic tokens into utilities (`bg-surface`, `text-fg-muted`); the default palette is disabled |
-| React Aria Components | Behavior: keyboard, focus, ARIA, overlays |
-| Keyline components | API design, anatomy, states and visual design |
-| TanStack Table | DataTable state logic: sort, filter, select, paginate |
+<table>
+  <thead><tr><th>Layer</th><th>Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td>Primitive tokens</td><td>Raw color ramps (<code>--kl-graphite-500</code>)</td></tr>
+    <tr><td>Semantic tokens</td><td>Purpose (<code>--color-surface</code>, <code>--color-fg-muted</code>), re-pointed for dark mode</td></tr>
+    <tr><td>Tailwind v4 <code>@theme</code></td><td>Turns semantic tokens into utilities (<code>bg-surface</code>); the default palette is disabled</td></tr>
+    <tr><td>React Aria Components</td><td>Behavior: keyboard, focus, ARIA, overlays</td></tr>
+    <tr><td>Keyline components</td><td>API design, anatomy, states and visual design</td></tr>
+    <tr><td>TanStack Table</td><td>DataTable state logic: sort, filter, select, paginate</td></tr>
+  </tbody>
+</table>
 
 ## Start here
 
@@ -44,5 +47,8 @@ An enterprise design system for **identity, access and developer tooling** produ
   .kl-intro th, .kl-intro td { border-bottom: 1px solid #e4e4e0; padding: 8px 10px; text-align: left; }
   .kl-intro th { font-family: "Geist Mono Variable", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #66665f; font-weight: 500; }
   .kl-intro code { font-family: "Geist Mono Variable", monospace; font-size: 12px; background: #f4f4f2; padding: 1px 4px; border-radius: 3px; }
+  .kl-intro p { margin: 0 0 14px; }
   .kl-intro p strong { font-weight: 600; }
+  .kl-intro ul { padding-left: 20px; }
+  .kl-intro li { margin-bottom: 6px; }
 `}</style>

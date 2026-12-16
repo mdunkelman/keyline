@@ -25,7 +25,7 @@ explorations/    visual direction studies (not shipped)
 ```
 
 ## Rules
-- **No hardcoded colors, sizes or radii in components.** Use semantic Tailwind utilities backed by tokens (`bg-surface`, `text-fg-muted`, `border-border-strong`). Primitive tokens are only referenced by semantic tokens.
+- **No hardcoded colors, sizes or radii in components.** Use semantic Tailwind utilities backed by tokens (`bg-surface`, `text-fg-muted`, `border-line-strong`). Primitive tokens are only referenced by semantic tokens.
 - **Use RAC for behavior; we own the styling and the API.** Style RAC states through its render props or data attributes (`data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`, `data-selected`, `data-invalid`).
 - Component APIs: small, typed, consistent prop names across components (`variant`, `size`, `isDisabled` following RAC conventions). Forward refs and `className`. No speculative props.
 - Every interactive component needs: a visible focus-visible state, hover/pressed/disabled states, keyboard support, and an accessible name.

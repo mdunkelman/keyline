@@ -56,10 +56,5 @@ export default definePreview({
     },
     backgrounds: { disable: true },
     docs: { theme: docsTheme, codePanel: true },
-    options: {
-      storySort: {
-        order: ['Introduction', 'Foundations', ['Color', 'Typography', 'Spacing & radius', 'Elevation'], 'Components', 'Patterns'],
-      },
-    },
   },
 })
