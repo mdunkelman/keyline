@@ -1,0 +1,58 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+@import "./tokens/primitives.css";
+@import "./tokens/semantic.css";
+
+/* Lets components use `dark:` for rare cases tokens can't express. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* React Aria exposes interaction state as data attributes; short variants keep class lists readable. */
+@custom-variant is-hovered (&[data-hovered]);
+@custom-variant is-pressed (&[data-pressed]);
+@custom-variant is-focus-visible (&[data-focus-visible]);
+@custom-variant is-selected (&[data-selected]);
+@custom-variant is-invalid (&[data-invalid]);
+@custom-variant is-disabled (&[data-disabled]);
+@custom-variant is-open (&[data-open]);
+
+@utility focus-outline {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+  body {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

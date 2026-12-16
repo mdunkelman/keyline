@@ -1,0 +1,93 @@
+/*
+ * Keyline — primitive tokens.
+ * Raw values only. Components never reference these directly;
+ * they are consumed by semantic tokens in semantic.css.
+ */
+:root {
+  /* Graphite — a faintly warm neutral ramp */
+  --kl-graphite-0: #ffffff;
+  --kl-graphite-25: #fafaf9;
+  --kl-graphite-50: #f4f4f2;
+  --kl-graphite-100: #ededea;
+  --kl-graphite-150: #e4e4e0;
+  --kl-graphite-200: #d8d8d3;
+  --kl-graphite-300: #c2c2bc;
+  --kl-graphite-400: #a1a19a;
+  --kl-graphite-450: #8f8f88;
+  --kl-graphite-500: #82827b;
+  --kl-graphite-550: #6e6e67;
+  --kl-graphite-600: #66665f;
+  --kl-graphite-650: #5c5c55;
+  --kl-graphite-700: #4b4b46;
+  --kl-graphite-800: #303030;
+  --kl-graphite-850: #262624;
+  --kl-graphite-900: #1c1c1b;
+  --kl-graphite-925: #161615;
+  --kl-graphite-950: #111110;
+  --kl-graphite-1000: #0b0b0a;
+
+  /* Amber — brand signal. Hue ≈ 42°, kept clear of the orange warning hue */
+  --kl-amber-50: #fff9e8;
+  --kl-amber-100: #fdf0c9;
+  --kl-amber-200: #fbe08f;
+  --kl-amber-300: #f8cd55;
+  --kl-amber-400: #f4bb2c;
+  --kl-amber-500: #e8a60c;
+  --kl-amber-600: #c48a06;
+  --kl-amber-700: #946805;
+  --kl-amber-800: #6a4b07;
+  --kl-amber-900: #3d2c08;
+  --kl-amber-950: #241b07;
+
+  /* Orange — warning. Hue ≈ 24°, deliberately redder than the brand amber */
+  --kl-orange-50: #fff3eb;
+  --kl-orange-100: #fde2cd;
+  --kl-orange-200: #fbc49e;
+  --kl-orange-300: #f8a066;
+  --kl-orange-400: #f2833a;
+  --kl-orange-500: #e0651a;
+  --kl-orange-600: #c0520d;
+  --kl-orange-700: #983f0a;
+  --kl-orange-800: #6d2e0a;
+  --kl-orange-900: #3b1b08;
+  --kl-orange-950: #27130a;
+
+  /* Red — danger */
+  --kl-red-50: #fef2f1;
+  --kl-red-100: #fce0dd;
+  --kl-red-200: #f8c0ba;
+  --kl-red-300: #f39a90;
+  --kl-red-400: #ec7466;
+  --kl-red-500: #dc4c3c;
+  --kl-red-600: #bd3729;
+  --kl-red-700: #982b20;
+  --kl-red-800: #6c2019;
+  --kl-red-900: #3a1311;
+  --kl-red-950: #27100e;
+
+  /* Green — success */
+  --kl-green-50: #eff8f1;
+  --kl-green-100: #d8efdd;
+  --kl-green-200: #b2dfbd;
+  --kl-green-300: #84cd99;
+  --kl-green-400: #59b878;
+  --kl-green-500: #349b57;
+  --kl-green-600: #237c43;
+  --kl-green-700: #1b6336;
+  --kl-green-800: #164829;
+  --kl-green-900: #0f2b19;
+  --kl-green-950: #0b1d12;
+
+  /* Blue — informational */
+  --kl-blue-50: #eff5fe;
+  --kl-blue-100: #dce8fb;
+  --kl-blue-200: #bcd3f7;
+  --kl-blue-300: #8fb5f1;
+  --kl-blue-400: #6799ea;
+  --kl-blue-500: #417bd9;
+  --kl-blue-600: #2e62bd;
+  --kl-blue-700: #264f96;
+  --kl-blue-800: #1e3b6c;
+  --kl-blue-900: #13233e;
+  --kl-blue-950: #0e192c;
+}
