@@ -23,7 +23,7 @@
   --color-canvas: var(--kl-gray-50);
   --color-chrome: var(--kl-gray-50);
   --color-surface: var(--kl-gray-0);
-  --color-surface-sunken: var(--kl-gray-25);
+  --color-surface-sunken: var(--kl-gray-50); /* matches canvas: table headers and footers read as a band (ΔE 3.3 from surface) */
   --color-surface-raised: var(--kl-gray-0);
   --color-surface-hover: var(--kl-gray-100);
   --color-surface-pressed: var(--kl-gray-150);

@@ -38,8 +38,9 @@
 - Kept the explorations intact: the original Basalt palette is now a frozen snapshot, and the study marks Ink as the chosen option.
 - Checks: typecheck, 82/82 story tests with axe on every story (light and dark stories), Storybook build, plus screenshots of the app and key components in both modes and keyboard focus rings in both modes.
 
-## Styling review (proposed, not merged)
+## Styling review (approved and shipped, D14)
 - Owner asked for a typography, spacing and component styling review before Figma, with selection states flagged after the Ink switch.
 - Measured the problem: a selected row was ΔE 1.2 from a hovered row and 2.8 from the surface; in dark mode hover darkened rows while selection lightened them.
 - Prototyped 15 changes on `proposal/styling-review`: selected rows get a fill plus a 2px leading accent rule, a `row-hover` token, a stronger selection fill in the brand layer (accent-text moved to ink-700 to keep the 4.5:1 contract), solid selected tab counts, an outlined accent badge, sentence-case section headings, one metric size, aligned sidebar header and page actions, a 32×20 switch, concentric popover radii, 1.75 icon strokes and flat filled buttons. 82/82 story tests with axe pass on the branch.
 - Presented as before/after renders in both modes for owner approval; two questions left open (table header band, dark alert fills).
+- Owner approved all 15 changes; chose a more distinct table-header band matching the page background, and kept dark-mode alert colors for later. Merged to `main` with Foundations docs updates: state tokens on the Color page, a type Roles table, and an Icons section (sizes, 1.75 stroke, concentric radii).

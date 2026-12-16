@@ -20,3 +20,9 @@ Cases where generated code or config was wrong and was corrected. Format: **what
 - **What:** In the palette explorer, "Basalt (current)" was implemented as "no overrides", so it rendered whatever `src/tokens` held.
 - **Why it mattered:** Once Monochrome Ink shipped, the "graphite and amber" reference would have quietly turned into ink, corrupting the record the case study relies on.
 - **Fix:** Resolved the pre-change graphite and amber tokens from git history into an explicit snapshot. A check confirmed the study still renders the original amber (#e8a60c light, #f4bb2c dark).
+
+### 11. Ink adoption left selection without a usable cue
+- **What:** When Monochrome Ink shipped (D13), `accent-subtle` was mapped to ink-50, and table hover reused `surface-sunken`.
+- **Why it mattered:** Selection was ΔE 1.2 from hover, and in dark mode the two moved in opposite directions. The trade-off was logged at the time but not fixed; the owner flagged it when requesting the styling review.
+- **Fix:** D14: dedicated row and selection state tokens plus a structural leading rule. Checking the brand contract on the new fill also caught `accent-text` at 4.12:1, fixed by moving it to ink-700.
+- **Lesson:** removing hue removes a state cue; states need structure, not just a different fill.

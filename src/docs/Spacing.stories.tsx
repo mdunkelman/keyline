@@ -1,13 +1,21 @@
 import preview from '../../.storybook/preview'
+import { Settings } from 'lucide-react'
 import { PageHeader, Section } from './TokenTools'
+
+const icons = [
+  ['size-3', '12px', 'Sort indicators'],
+  ['size-3.5', '14px', 'Small controls, inline meta'],
+  ['size-4', '16px', 'Default controls, menus, nav'],
+  ['size-5', '20px', 'Empty states'],
+] as const
 
 const meta = preview.meta({ title: 'Foundations/Spacing & radius', parameters: { layout: 'fullscreen' } })
 
 const spacing = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16]
 const radii = [
   ['xs', '3px', 'Checkboxes, kbd, tags'],
-  ['sm', '4px', 'Badges, small chips'],
-  ['md', '6px', 'Buttons, inputs, menu items'],
+  ['sm', '4px', 'Badges, chips, menu and list items'],
+  ['md', '6px', 'Buttons, inputs, fields'],
   ['lg', '8px', 'Cards, tables, popovers'],
   ['xl', '12px', 'Dialogs'],
   ['full', '9999px', 'Switches, avatars'],
@@ -44,6 +52,19 @@ export const Scale = meta.story({
               <span className={`${cls} flex w-36 items-center rounded-md border border-line-input bg-surface px-3 text-xs`}>{px}</span>
               <code className="font-mono text-xs">{cls}</code>
               <span className="w-36 text-xs text-fg-muted">{use}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Icons" description="Lucide icons at a 1.75 stroke, sized by context. Nested corners are concentric: an item inside a padded container uses the container radius minus the padding (8px popover, 4px padding, 4px items).">
+        <div className="flex flex-wrap gap-6">
+          {icons.map(([cls, px, use]) => (
+            <div key={cls} className="flex w-40 flex-col gap-2">
+              <span className="flex size-10 items-center justify-center rounded-md border border-line bg-surface text-fg">
+                <Settings aria-hidden className={cls} />
+              </span>
+              <code className="font-mono text-xs">{cls}</code>
+              <span className="text-xs text-fg-muted">{px} · {use}</span>
             </div>
           ))}
         </div>

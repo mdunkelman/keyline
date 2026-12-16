@@ -6,12 +6,24 @@ const meta = preview.meta({ title: 'Foundations/Typography', parameters: { layou
 const scale = [
   ['3xl', '32 / 40', 'Display, docs titles', 'font-semibold tracking-tight'],
   ['2xl', '24 / 32', 'Page titles', 'font-semibold tracking-tight'],
-  ['xl', '20 / 28', 'Dialog titles', 'font-semibold tracking-tight'],
-  ['lg', '16 / 24', 'Section titles', 'font-semibold'],
+  ['xl', '20 / 28', 'Metrics (tabular figures)', 'font-semibold tracking-tight'],
+  ['lg', '16 / 24', 'Dialog titles', 'font-semibold'],
   ['md', '14 / 22', 'Reading text, descriptions', ''],
   ['sm', '13 / 20', 'Default UI text: controls, tables', ''],
   ['xs', '12 / 16', 'Metadata, badges, helper text', ''],
   ['2xs', '11 / 16', 'Mono labels, table headers', 'font-mono uppercase tracking-label'],
+] as const
+
+// Mono capitals are reserved for data labels; headings and group labels are sentence case.
+const roles = [
+  ['Page title', '2xl · semibold · tight', 'Service identities', 'text-2xl font-semibold tracking-tight'],
+  ['Metric', 'xl · semibold · tabular', '1,284', 'text-xl font-semibold tabular-nums tracking-tight'],
+  ['Dialog title', 'lg · semibold', 'New identity', 'text-lg font-semibold'],
+  ['Section heading', 'sm · semibold', 'Details', 'text-sm font-semibold'],
+  ['Body', 'sm · regular', 'Rotate credentials before they expire.', 'text-sm'],
+  ['Group label', 'xs · medium · fg-subtle', 'Access', 'text-xs font-medium text-fg-subtle'],
+  ['Data label', '2xs · mono caps · fg-muted', 'Last used', 'font-mono text-2xs uppercase tracking-label text-fg-muted'],
+  ['Machine value', 'xs · mono', 'svc_3Lm0a02', 'font-mono text-xs'],
 ] as const
 
 export const Scale = meta.story({
@@ -31,6 +43,17 @@ export const Scale = meta.story({
                 <span className={`text-${token} ${extra}`}>Rotate credentials before they expire</span>
                 <span className="text-xs text-fg-muted">{usage}</span>
               </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title="Roles" description="Use a role, not a size. Each role maps to one style, so hierarchy stays consistent across screens.">
+        <div className="divide-y divide-line rounded-lg border border-line bg-surface">
+          {roles.map(([role, spec, sample, cls]) => (
+            <div key={role} className="grid grid-cols-[140px_1fr_1.4fr] items-baseline gap-4 px-4 py-3">
+              <span className="text-sm font-medium">{role}</span>
+              <code className="font-mono text-xs text-fg-muted">{spec}</code>
+              <span className={cls}>{sample}</span>
             </div>
           ))}
         </div>

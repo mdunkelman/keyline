@@ -25,9 +25,10 @@ const groups: { title: string; description: string; tokens: [string, string][] }
     tokens: [
       ['canvas', 'App background'],
       ['surface', 'Cards, tables, panels'],
-      ['surface-sunken', 'Table headers, footers, wells'],
+      ['surface-sunken', 'Table headers and footers, dialog footers, wells (matches canvas in light)'],
       ['surface-raised', 'Popovers, menus, dialogs'],
-      ['surface-hover', 'Hovered rows and items'],
+      ['surface-hover', 'Hovered menu items and ghost buttons'],
+      ['row-hover', 'Hovered table rows: one step, so selection stays stronger'],
       ['surface-pressed', 'Pressed state, tracks'],
       ['field', 'Input backgrounds'],
       ['inverse', 'Tooltips'],
@@ -55,12 +56,13 @@ const groups: { title: string; description: string; tokens: [string, string][] }
   {
     title: 'Accent (Monochrome Ink)',
     description:
-      'The brand signal: primary actions, selection, active tab and focus. Ink has no hue, so status colors are the only hues in the product. Values come from the brand layer (brand.css), so another accent can replace it without touching components.',
+      'The brand signal: primary actions, selection, active tab and focus. Selected rows pair accent-subtle with a 2px leading accent rule, so selection never relies on a fill alone. Ink has no hue, so status colors are the only hues in the product. Values come from the brand layer (brand.css), so another accent can replace it without touching components.',
     tokens: [
       ['accent', 'Primary button, selected checkbox'],
       ['accent-hover', 'Hover'],
       ['on-accent', 'Label on an accent fill'],
-      ['accent-subtle', 'Selected row background'],
+      ['accent-subtle', 'Selected rows and the bulk-action bar'],
+      ['accent-subtle-hover', 'Hovered selected row'],
       ['accent-text', 'Accent-colored text that passes contrast'],
       ['focus', 'Focus ring (ink in light, near-white in dark)'],
     ],

@@ -49,4 +49,13 @@ Two palette studies (`explorations/palettes`) applied the alternatives to the re
 - **Brand layer:** `tokens/brand.css` defines `--kl-brand-*` (accent, hover, pressed, on-accent, subtle, line, text, focus) per theme, and semantic tokens read only from it. A new accent replaces that file, or scopes a variant under a selector, and must meet the contrast contract documented there.
 - **Status colors unchanged.** Info stays standard blue.
 
-**Trade-off:** selection and the accent badge are gray, so brand recognition moves to the logo, type and layout. Accent-subtle (selected rows) is quieter than hover; to revisit in the styling review.
+**Trade-off:** selection and the accent badge are gray, so brand recognition moves to the logo, type and layout. Accent-subtle (selected rows) is quieter than hover; resolved in D14.
+
+## D14. Styling review: state structure, type roles, alignment (approved by owner)
+After D13, a selected row sat ΔE 1.2 from a hovered row, and dark-mode hover darkened rows while selection lightened them. The owner approved 15 changes, prototyped and reviewed as before/after renders:
+- **States:** selected rows get `accent-subtle` (now ink-100 / gray-850) plus a 2px leading accent rule (`indicator-start` utility); new `row-hover` and `accent-subtle-hover` tokens; `accent-text` → ink-700 to keep the 4.5:1 contract on the new fill. Selected tab counts are solid ink; the accent badge is an ink outline.
+- **Type roles:** section headings 13px semibold sentence case; mono caps reserved for data labels; group labels sans; one 20px metric size.
+- **Alignment and shape:** sidebar header aligned to the 48px top bar; page actions on the title row; 32×20 switch; concentric 4px popover items; 1.75 icon strokes; flat filled buttons.
+- **Owner's calls on the open questions:** light `surface-sunken` maps to the canvas gray, so table headers and footers read as a band (ΔE 3.3 from surface, was 1.5). Dark-mode alert fills stay unchanged for now.
+
+**Trade-off:** in light mode, a hovered row and the header band share the canvas gray; selection stays distinct through its stronger fill and leading rule.
