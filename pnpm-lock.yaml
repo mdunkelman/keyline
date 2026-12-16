@@ -88,7 +88,7 @@ importers:
         specifier: 4.3.5
         version: 4.3.5
       typescript:
-        specifier: npm:@typescript/typescript6@^6.0.2
+        specifier: npm:@typescript/typescript6@6.0.2
         version: '@typescript/typescript6@6.0.2'
       vite:
         specifier: 8.4.4
