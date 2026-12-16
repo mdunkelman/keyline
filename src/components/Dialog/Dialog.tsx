@@ -23,6 +23,11 @@ export interface DialogProps extends Omit<RACDialogProps, 'children'> {
   size?: 'sm' | 'md' | 'lg'
   /** Hide the × button — e.g. for confirmations that need an explicit choice. */
   hideCloseButton?: boolean
+  /** Controlled open state, for dialogs opened without a DialogTrigger. */
+  isOpen?: boolean
+  onOpenChange?: (isOpen: boolean) => void
+  /** Close on outside click. Defaults to true, except for alert dialogs. */
+  isDismissable?: boolean
 }
 
 export interface ModalProps extends ModalOverlayProps {
@@ -40,9 +45,22 @@ const sizes = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl' }
  * Usage: `<DialogTrigger><Button/><Dialog title="…"/></DialogTrigger>`
  * or controlled via `<DialogModal isOpen onOpenChange>`.
  */
-export function Dialog({ title, description, footer, children, size = 'md', hideCloseButton, role, className, ...props }: DialogProps) {
+export function Dialog({
+  title,
+  description,
+  footer,
+  children,
+  size = 'md',
+  hideCloseButton,
+  role,
+  className,
+  isOpen,
+  onOpenChange,
+  isDismissable = role !== 'alertdialog',
+  ...props
+}: DialogProps) {
   return (
-    <DialogModal isDismissable={role !== 'alertdialog'} className={sizes[size]}>
+    <DialogModal isDismissable={isDismissable} isOpen={isOpen} onOpenChange={onOpenChange} className={sizes[size]}>
       <RACDialog
         {...props}
         role={role}

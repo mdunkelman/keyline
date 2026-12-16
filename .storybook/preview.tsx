@@ -46,7 +46,14 @@ export default definePreview({
   parameters: {
     layout: 'padded',
     controls: { expanded: true, sort: 'requiredFirst' },
-    a11y: { test: 'error' },
+    a11y: {
+      // Fail the test run on any axe violation.
+      test: 'error',
+      // React Aria's LiveAnnouncer is a visually hidden node used to make screen reader
+      // announcements; after announcing, it can reference text that has unmounted. It isn't
+      // user-facing content, so it's the only thing excluded.
+      context: { include: ['body'], exclude: ['[data-live-announcer]'] },
+    },
     backgrounds: { disable: true },
     docs: { theme: docsTheme, codePanel: true },
     options: {
