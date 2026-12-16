@@ -1,4 +1,8 @@
-# Roadmap (1–2 days)
+# Roadmap
+
+**Status (2026-12-16):** blocks 1–8 done in one day; block 9 (publish) in progress. Combobox and Drawer deferred.
+
+## Original plan (1–2 days)
 
 ## Day 1
 | Block | Output | Owner input |

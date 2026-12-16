@@ -4,3 +4,14 @@
 - Scaffolded Vite + React + TypeScript, Tailwind v4, React Aria Components and Storybook (with docs, a11y and Vitest addons).
 - Built `explorations/directions.html`: three visual directions (Ledger, Meridian, Basalt) rendered on the *same* markup for a realistic service-identity list. Only CSS variables differ between them, which already proves out the token architecture: tabs, badges and table headers change character through tokens alone.
 - Basalt finding: amber fails contrast as a focus ring on white, so the light theme uses an ink focus ring and the dark theme uses amber. This is an early example of tokens encoding an accessibility decision.
+
+## 2026-12-16 — Keyline: foundations → components → app (single day)
+**Direction.** Chose "Basalt" (graphite + amber, Geist) and named it **Keyline**. Borrowed Ledger's uppercase mono table headers and tighter density. The owner's constraint, that the brand must not read as warning, led to moving warning to a red-orange (hue ≈ 24°) and keeping amber at ≈ 42°. A `Badge / Accent vs. warning` story checks the two side by side.
+
+**Tokens.** Primitive ramps → semantic tokens inside Tailwind v4 `@theme`. `--color-*: initial` removes Tailwind's palette, so only Keyline tokens exist as utilities, and hardcoded colors can't slip in. Result: 0 hex values in component or app code.
+
+**Components.** 19 component folders on React Aria Components, with DataTable on TanStack Table. Pattern: RAC exposes state as data attributes (`data-hovered`, `data-focus-visible`), mapped to Tailwind custom variants (`is-hovered:`), so state styling reads like design specs.
+
+**Testing.** Every story runs in a real browser through Vitest + Playwright, with axe set to *fail* on violations. The first run had 19 failures, most of them real accessibility bugs (see `a11y-findings.md`).
+
+**App.** Keyline Console: identities list (type tabs, search, status filter, sort, selection, bulk revoke), detail page (overview, scopes as immediate switches, activity), audit log and settings. A **Demo menu** turns on slow network, failing requests or an empty workspace, so reviewers can see every loading, error and empty state.

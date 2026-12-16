@@ -9,16 +9,17 @@ Timeline: 1–2 days. Favor shipping polished, focused work over breadth.
 - Tailwind CSS v4, mapped to **semantic tokens** defined as CSS variables.
 - React Aria Components (RAC) for interactive behavior (focus, keyboard, ARIA). TanStack Table for DataTable logic.
 - Storybook (react-vite) with addon-docs, addon-a11y, and addon-vitest (stories run as browser tests).
-- Deploy: GitHub Pages via one GitHub Actions workflow (app at `/`, Storybook at `/storybook/`).
+- Deploy: GitHub Pages via `.github/workflows/deploy.yml` (typecheck + tests, then app at `/keyline/`, Storybook at `/keyline/storybook/`).
 - Deferred: Style Dictionary, Code Connect, npm publishing, Chromatic/visual regression, elaborate CI.
 
 ## Repository layout
 ```
 src/
-  tokens/        primitives.css, semantic.css (light/dark), theme.css (Tailwind @theme mapping)
-  components/    one folder per component: Name.tsx, Name.stories.tsx, Name.mdx (optional), index.ts
-  lib/           cn() and tiny shared helpers only
-  app/           example application (routes, mock data, screens)
+  tokens/        primitives.css (raw ramps), semantic.css (Tailwind @theme + dark overrides)
+  components/    one folder per component: Name.tsx, Name.stories.tsx, index.ts
+  lib/           cn() and composeClassName() only
+  docs/          Storybook Foundations pages + Introduction.mdx
+  app/           Keyline Console example app (hash router, store, screens, App.stories.tsx flows)
 docs/            roadmap, decisions, case-study notes
 explorations/    visual direction studies (not shipped)
 ```
@@ -29,7 +30,9 @@ explorations/    visual direction studies (not shipped)
 - Component APIs: small, typed, consistent prop names across components (`variant`, `size`, `isDisabled` following RAC conventions). Forward refs and `className`. No speculative props.
 - Every interactive component needs: a visible focus-visible state, hover/pressed/disabled states, keyboard support, and an accessible name.
 - Stories: a Playground story with controls, an "All variants/states" story, a realistic usage example, and at least one `play` interaction test for interactive components. Docs are concise: when to use, anatomy, accessibility notes.
-- Accessibility target: WCAG 2.2 AA. The addon-a11y checks must pass in both themes.
+- Accessibility target: WCAG 2.2 AA. axe runs on every story with `test: 'error'`; add a `globals: { theme: 'dark' }` story for new visual components.
+- Fix contrast problems in tokens, not in components. React Aria state → Tailwind variants: `is-hovered:`, `is-pressed:`, `is-focus-visible:`, `is-selected:`, `is-invalid:`, `is-disabled:`.
+- Overlays (Select, Menu, Tooltip, Dialog) render in portals: in tests query with `screen`, and wrap visibility checks in `waitFor` (entry animations).
 - Keep dependencies minimal. Ask before adding a new runtime dependency.
 - Don't modify unrelated files. Never commit secrets. Never touch the owner's existing portfolio repo.
 
@@ -44,3 +47,4 @@ After each batch, append short entries to:
 - `docs/case-study/journal.md` — what was built, design iterations, challenges, and how they were solved.
 - `docs/case-study/ai-review-log.md` — when generated code was wrong, inaccessible or overbuilt: what it was, why it was a problem, and the fix.
 - `docs/case-study/metrics.md` — real numbers only (components, stories, tests, a11y results, bundle size).
+- `docs/case-study/a11y-findings.md` — each accessibility issue: how it was found and how it was fixed.
