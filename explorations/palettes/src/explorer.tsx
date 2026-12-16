@@ -4,7 +4,7 @@ import './explorer.css'
 import { StrictMode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { contrast, deltaE } from './color'
-import { palettes, type Palette } from './palettes'
+import { palettes, studies, type Palette, type Study } from './palettes'
 
 type Theme = 'light' | 'dark'
 type Mode = Theme | 'split'
@@ -30,7 +30,7 @@ function readUrl() {
   const mode = q.get('mode')
   const view = views.find((v) => v.id === q.get('view')) ?? views[0]
   return {
-    a: pick(q.get('p'), palettes[1].id),
+    a: pick(q.get('p'), palettes[0].id),
     b: q.get('vs') && ids.includes(q.get('vs')!) ? q.get('vs')! : null,
     mode: (mode === 'light' || mode === 'dark' || mode === 'split' ? mode : 'split') as Mode,
     view: view.id as string,
@@ -209,7 +209,8 @@ function Details({ palette, tokens }: { palette: Palette; tokens: Partial<Record
                   <tbody>
                     {separations.map((s) => {
                       const d = deltaE(t.accent, t[`${s}-solid`])
-                      const verdict = d >= 20 ? 'Clear' : d >= 15 ? 'Close' : 'Too close'
+                      const shared = s === 'info' && palette.infoSharesAccent
+                      const verdict = shared ? 'Shared by design' : d >= 20 ? 'Clear' : d >= 15 ? 'Close' : 'Too close'
                       return (
                         <tr key={s}>
                           <th scope="row">
@@ -219,7 +220,7 @@ function Details({ palette, tokens }: { palette: Palette; tokens: Partial<Record
                             </span>
                             Accent / {s}
                           </th>
-                          <td className={d >= 20 ? 'pass' : d >= 15 ? 'warn' : 'fail'}>
+                          <td className={shared ? 'shared' : d >= 20 ? 'pass' : d >= 15 ? 'warn' : 'fail'}>
                             {d.toFixed(0)} <span className="verdict">{verdict}</span>
                           </td>
                         </tr>
@@ -233,8 +234,10 @@ function Details({ palette, tokens }: { palette: Palette; tokens: Partial<Record
         )
       })}
       <p className="footnote">
-        Values are read back from the rendered frames. ΔE is the perceptual distance in OKLab ×100; the current amber
-        sits at 15 (light) and 14 (dark) from warning, the issue this study tries to fix.
+        Values are read back from the rendered frames. ΔE is the perceptual distance in OKLab ×100: 20 or more reads as
+        clearly different. The current amber sits at about 15 from warning, the issue these studies try to fix.
+        {palette.infoSharesAccent &&
+          ' Info takes the accent hue on purpose: a blue or violet brand leaves no separate blue for info, so both read as neutral emphasis. Success, warning and danger never change.'}
       </p>
     </aside>
   )
@@ -266,6 +269,8 @@ function Segmented<T extends string>({
 
 function Explorer() {
   const initial = useMemo(readUrl, [])
+  const [study, setStudy] = useState<Study>(palettes.find((p) => p.id === initial.a)!.study)
+  const list = palettes.filter((p) => p.study === study)
   const [a, setA] = useState(initial.a)
   const [b, setB] = useState<string | null>(initial.b)
   const [mode, setMode] = useState<Mode>(initial.mode)
@@ -335,10 +340,10 @@ function Explorer() {
 
   const step = useCallback(
     (dir: 1 | -1) => {
-      const i = palettes.findIndex((p) => p.id === a)
-      setA(palettes[(i + dir + palettes.length) % palettes.length].id)
+      const i = list.findIndex((p) => p.id === a)
+      setA(list[(i + dir + list.length) % list.length].id)
     },
-    [a],
+    [a, list],
   )
 
   // Keyboard shortcuts, ignored while typing or when a modifier is held.
@@ -369,20 +374,29 @@ function Explorer() {
         <header>
           <p className="eyebrow">Keyline · exploration</p>
           <h1>Palette study</h1>
-          <p className="intro">
-            {palettes.length - 1} alternatives to the current graphite and amber, applied to the real Console and
-            components. Only color tokens change; type, spacing and anatomy are identical.
-          </p>
+          <div className="study-switch">
+            <Segmented<Study>
+              label="Study"
+              value={study}
+              onChange={(next) => {
+                setStudy(next)
+                setA(palettes.find((p) => p.study === next)!.id)
+                setB(null)
+              }}
+              options={studies.map((x) => ({ id: x.id, label: x.label }))}
+            />
+          </div>
+          <p className="intro">{studies.find((x) => x.id === study)!.intro}</p>
         </header>
         <fieldset className="palette-list">
           <legend className="sr-only">Palette</legend>
-          {palettes.map((p, i) => (
+          {list.map((p, i) => (
             <label key={p.id} className={`palette ${p.id === a ? 'on' : ''} ${p.id === b ? 'compared' : ''}`}>
               <input type="radio" name="palette" value={p.id} checked={p.id === a} onChange={() => setA(p.id)} />
               <span className="palette-head">
                 <span className="palette-name">{p.name}</span>
                 <span className="palette-index" aria-hidden>
-                  {String(i).padStart(2, '0')}
+                  {String(study === 'tinted' ? i : i + 1).padStart(2, '0')}
                 </span>
               </span>
               <span className="palette-mood">{p.mood}</span>
@@ -425,7 +439,7 @@ function Explorer() {
             <span>Compare with</span>
             <select value={b ?? ''} onChange={(e) => setB(e.target.value || null)}>
               <option value="">Nothing</option>
-              {palettes
+              {list
                 .filter((p) => p.id !== a)
                 .map((p) => (
                   <option key={p.id} value={p.id}>

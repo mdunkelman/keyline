@@ -18,13 +18,20 @@ export interface PaletteSpec {
   mood: string
   /** Why it might suit Keyline, and what to watch. */
   notes: string[]
-  neutral: { h: number; c: number; cDark?: number }
+  neutral: { h: number; c: number; cDark?: number; darkL?: Record<string, number> }
   accent: { h: number; c: number; l: number; dl: number; dc?: number }
   /** Hue overrides for status ramps, to keep them clear of the accent. */
   status?: Partial<Record<'success' | 'warning' | 'danger' | 'info', number>>
+  /** Info takes the accent's hue (for blue/violet accents, where no separate info hue fits). */
+  infoFollowsAccent?: boolean
 }
 
-export interface Palette extends Omit<PaletteSpec, 'neutral' | 'accent' | 'status'> {
+export type Study = 'accent' | 'tinted'
+
+export interface Palette extends Omit<PaletteSpec, 'neutral' | 'accent' | 'status' | 'infoFollowsAccent'> {
+  study: Study
+  /** Info deliberately shares the accent's hue, so brand/info distance is not a defect. */
+  infoSharesAccent?: boolean
   /** null = the live Keyline tokens, untouched. */
   light: Tokens | null
   dark: Tokens | null
@@ -48,10 +55,10 @@ const STATUS: Record<'success' | 'warning' | 'danger' | 'info', Record<number, s
   info: { 50: '#eff5fe', 200: '#bcd3f7', 300: '#8fb5f1', 400: '#6799ea', 600: '#2e62bd', 700: '#264f96', 800: '#1e3b6c', 950: '#0e192c' },
 }
 
-function neutralRamp({ h, c, cDark = c * 0.6 }: PaletteSpec['neutral']) {
+function neutralRamp({ h, c, cDark = c * 0.6, darkL }: PaletteSpec['neutral']) {
   const ramp: Record<string, string> = {}
   for (const [step, hex] of Object.entries(GRAPHITE)) {
-    const { l } = toOklch(hex)
+    const l = darkL?.[step] ?? toOklch(hex).l
     // Tint fades toward white (pure white stays white), so surfaces read as
     // clean but still carry the palette's temperature.
     const chroma = l > 0.5 ? c * Math.min(1, (1 - l) / 0.07) : cDark
@@ -73,14 +80,14 @@ function statusRamp(tone: keyof typeof STATUS, hue?: number) {
 
 const pickOn = (fill: string, ink: string) => (contrast('#ffffff', fill) >= contrast(ink, fill) ? '#ffffff' : ink)
 
-function build(spec: PaletteSpec): Palette {
+function build(spec: PaletteSpec, study: Study): Palette {
   const n = neutralRamp(spec.neutral)
   const { h, c, l, dl, dc = c } = spec.accent
   const st = {
     success: statusRamp('success', spec.status?.success),
     warning: statusRamp('warning', spec.status?.warning),
     danger: statusRamp('danger', spec.status?.danger),
-    info: statusRamp('info', spec.status?.info),
+    info: statusRamp('info', spec.infoFollowsAccent ? spec.accent.h : spec.status?.info),
   }
 
   // ---------- Light ----------
@@ -114,7 +121,8 @@ function build(spec: PaletteSpec): Palette {
   const dFill = toHex({ l: dl, c: dc, h })
   const dOn = pickOn(dFill, n[1000])
   const dDarkText = dOn !== '#ffffff'
-  const dSubtle = toHex({ l: 0.235, c: Math.min(dc * 0.3, 0.045), h })
+  // Selected/subtle fills sit just above the surface, whatever its lightness.
+  const dSubtle = toHex({ l: toOklch(n[925]).l + 0.035, c: Math.min(dc * 0.3, 0.045), h })
   const dark: Tokens = {
     canvas: n[1000], chrome: n[1000], surface: n[925], 'surface-sunken': n[950], 'surface-raised': n[900],
     'surface-hover': n[850], 'surface-pressed': n[800], field: n[950], inverse: n[100],
@@ -136,15 +144,25 @@ function build(spec: PaletteSpec): Palette {
   }
   dark.focus = contrast(dFill, n[1000]) >= 3 && contrast(dFill, n[925]) >= 3 ? dFill : dark['accent-text']
 
-  const { neutral: _n, accent: _a, status: _s, ...meta } = spec
+  const { neutral: _n, accent: _a, status: _s, infoFollowsAccent, ...meta } = spec
+  // With a shared foundation, show the accent family; with tinted ones, the ground too.
+  const pick = (t: Tokens, keys: string[]) => keys.map((k) => t[k])
   return {
     ...meta,
+    study,
+    infoSharesAccent: infoFollowsAccent,
     light,
     dark,
-    swatches: {
-      light: [light.canvas, light.fg, light['accent-subtle'], light.accent],
-      dark: [dark.canvas, dark.surface, dark['accent-subtle'], dark.accent],
-    },
+    swatches:
+      study === 'accent'
+        ? {
+            light: pick(light, ['accent-subtle', 'accent-line', 'accent', 'accent-text']),
+            dark: pick(dark, ['accent-subtle', 'accent-line', 'accent', 'accent-text']),
+          }
+        : {
+            light: [light.canvas, light.fg, light['accent-subtle'], light.accent],
+            dark: [dark.canvas, dark.surface, dark['accent-subtle'], dark.accent],
+          },
   }
 }
 
@@ -240,8 +258,100 @@ const specs: PaletteSpec[] = [
   },
 ]
 
-export const palettes: Palette[] = [
+/**
+ * Study 2: one neutral foundation for every option, so accents are judged
+ * on identical ground. White surfaces, a faintly cool gray canvas in light
+ * mode, and lifted, neutral charcoal (not near-black) in dark mode.
+ */
+const FOUNDATION: PaletteSpec['neutral'] = {
+  h: 255,
+  c: 0.006,
+  cDark: 0.0025,
+  // Charcoal: dark steps lifted ~0.03 L from the current near-black ramp.
+  darkL: { 1000: 0.18, 950: 0.2, 925: 0.225, 900: 0.25, 850: 0.29, 800: 0.33 },
+}
+
+const accentSpecs: PaletteSpec[] = [
   {
+    id: 'a-cobalt',
+    name: 'Cobalt',
+    mood: 'A clear, saturated true blue.',
+    notes: [
+      'The most familiar enterprise color: trustworthy and instantly readable as "interactive".',
+      'Info follows the accent hue (a blue brand leaves no separate blue for info); success, warning and danger are unchanged.',
+      'Watch: it is the least distinctive option, so brand recognition would rely on the logo, type and layout.',
+    ],
+    neutral: FOUNDATION,
+    accent: { h: 256, c: 0.2, l: 0.55, dl: 0.69, dc: 0.17 },
+    infoFollowsAccent: true,
+  },
+  {
+    id: 'a-indigo',
+    name: 'Indigo',
+    mood: 'A deep, blue-leaning indigo.',
+    notes: [
+      'Darker and more saturated than cobalt in light mode: reads as serious and premium, and less like a default link color.',
+      'Highest contrast for white labels in the set (≈8.8:1) and the strongest focus ring on white.',
+      'Info follows the accent hue; success, warning and danger are unchanged.',
+    ],
+    neutral: FOUNDATION,
+    accent: { h: 276, c: 0.2, l: 0.43, dl: 0.68, dc: 0.17 },
+    infoFollowsAccent: true,
+  },
+  {
+    id: 'a-iris',
+    name: 'Iris',
+    mood: 'A violet-leaning iris, lighter and warmer than indigo.',
+    notes: [
+      'The most expressive of the cool options; violet is distinctive without being loud.',
+      'Info follows the accent hue; success, warning and danger are unchanged.',
+      'Watch: violet is common in AI products, which may read as on-trend or as generic.',
+    ],
+    neutral: FOUNDATION,
+    accent: { h: 298, c: 0.19, l: 0.54, dl: 0.73, dc: 0.15 },
+    infoFollowsAccent: true,
+  },
+  {
+    id: 'a-spruce',
+    name: 'Spruce',
+    mood: 'A deep blue-green teal.',
+    notes: [
+      'Calm and distinctive on a neutral base; it reads as "secure" without looking like a terminal.',
+      'Info stays standard blue: a teal info would sit too close to success green.',
+      'Watch: the accent itself sits close to success green in light mode (see the separation table); labels and icons carry the meaning.',
+    ],
+    neutral: FOUNDATION,
+    accent: { h: 218, c: 0.1, l: 0.47, dl: 0.76, dc: 0.11 },
+  },
+  {
+    id: 'a-ink',
+    name: 'Monochrome Ink',
+    mood: 'No brand hue: primary actions are solid ink.',
+    notes: [
+      'Status colors become the only hues in the product, which makes problems stand out in dense screens.',
+      'The largest separation from every status color in the set.',
+      'Watch: selection and the "accent" badge become gray, so brand recognition moves to the logo and type.',
+    ],
+    neutral: FOUNDATION,
+    accent: { h: 255, c: 0.02, l: 0.24, dl: 0.93, dc: 0.012 },
+  },
+  {
+    id: 'a-amber',
+    name: 'Amber (current accent)',
+    mood: "Today's amber on the same neutral foundation, for reference.",
+    notes: [
+      'Isolates the accent from the warm graphite: compare it with the options above on identical ground.',
+      'It still sits close to the warning orange (ΔE ≈ 15), which is the issue this study is trying to solve.',
+    ],
+    neutral: FOUNDATION,
+    accent: { h: 80, c: 0.157, l: 0.768, dl: 0.822, dc: 0.158 },
+  },
+]
+
+export const palettes: Palette[] = [
+  ...accentSpecs.map((spec) => build(spec, 'accent')),
+  {
+    study: 'tinted',
     id: 'basalt',
     name: 'Basalt (current)',
     mood: 'Warm graphite with an amber accent. The live tokens, for reference.',
@@ -253,7 +363,22 @@ export const palettes: Palette[] = [
       dark: ['#0b0b0a', '#161615', '#241b07', '#f4bb2c'],
     },
   },
-  ...specs.map(build),
+  ...specs.map((spec) => build(spec, 'tinted')),
+]
+
+export const studies: { id: Study; label: string; intro: string }[] = [
+  {
+    id: 'accent',
+    label: 'Accent only',
+    intro:
+      'Five accents (plus the current amber for reference) on one identical neutral foundation. Only the accent and its interaction tokens change.',
+  },
+  {
+    id: 'tinted',
+    label: 'Full palettes',
+    intro:
+      '7 alternatives to the current graphite and amber, each with its own tinted neutrals. Only color tokens change; type, spacing and anatomy are identical.',
+  },
 ]
 
 /** CSS that re-points Keyline's semantic tokens. Specificity beats semantic.css in both modes. */

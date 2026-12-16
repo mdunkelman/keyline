@@ -182,3 +182,9 @@ kbd {
 .pair span:first-child { border-radius: 3px 0 0 3px; }
 .pair span:last-child { border-radius: 0 3px 3px 0; }
 .footnote { margin-top: 18px; color: var(--ink-3); font-size: 11.5px; }
+
+/* ---------- Study switch ---------- */
+.study-switch { margin-top: 12px; }
+.study-switch .segmented { display: flex; }
+.study-switch .segmented label { flex: 1; text-align: center; }
+.checks td.shared { color: var(--ink-2); }
