@@ -277,10 +277,10 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 | Metric | Value |
 |---|---|
 | Component folders / exported components | 19 / 20 |
-| Stories | 83, across 21 story files |
-| Interaction tests (`play`) | 33, including 2 end-to-end app flows |
-| Accessibility | axe on all 83 stories, failing on any violation; 11 dark-theme stories |
-| Test result | 83 / 83 passing (2026-12-17) |
+| Stories | 85, across 22 story files |
+| Interaction tests (`play`) | 34, including 2 end-to-end app flows |
+| Accessibility | axe on all 85 stories, failing on any violation; 12 dark-theme stories |
+| Test result | 85 / 85 passing (2026-12-17) |
 | Accessibility issues found and fixed | 7 |
 | Hardcoded hex colors in component and app code | 0 |
 | Brand layer | 9 variables per theme |
@@ -315,7 +315,7 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 
 | Evidence | Where |
 |---|---|
-| Decision log (D1–D15) | `docs/decisions.md` |
+| Decision log (D1–D16) | `docs/decisions.md` |
 | Build journal | `docs/case-study/journal.md` |
 | AI review log | `docs/case-study/ai-review-log.md` |
 | Accessibility findings | `docs/case-study/a11y-findings.md` |
@@ -335,3 +335,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-17: Figma library recorded as done (D15, O13) with the dark-copy fix pending; case-study revision recorded (O14, [Proposed] until owner approval); metrics updated to 83 stories; AI review log entries 12–13.
 - 2026-12-17: Case study (still [Proposed]) revised after owner feedback: centered layout, larger supporting text, full-resolution screenshots one per row, tap-to-enlarge.
 - 2026-12-17: Case study (still [Proposed]) trimmed: Console moved to section 02, timeline condensed, attribution lists shortened to three items each.
+- 2026-12-17: Case study (still [Proposed]): four live demos (D16), a keyboard recording, light attribution edits (owner as subject for owner decisions; upfront panel unchanged); homepage card and reader-check draft in `docs/case-study/homepage-card.md`.

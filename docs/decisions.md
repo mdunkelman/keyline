@@ -66,3 +66,6 @@ The Figma library is built by Claude Code through the Figma MCP server (Plugin A
 - **Starter limit:** one mode per collection. Light and dark are twin collections (`Keyline / Light`, `Keyline / Dark`) with identical variable names. Components bind to Light; dark screens are clones whose bindings are swapped to the same-named Dark variables and `dark/` shadow styles.
 
 **Trade-off:** designers can't flip a frame's mode in Figma; dark mode is a generated copy. Upgrading the plan would let the two collections merge into one with two modes without renaming anything.
+
+## D16. Case-study live demos run real Storybook stories
+The case study embeds Storybook stories (Button states, DataTable selection, an accent switcher) and the Console itself rather than recreating them, so every interactive element is the shipped code. Alternative accents for the switcher live in `src/docs/brand-variants.css`, a docs-only file that overrides only the `--kl-brand-*` layer and re-declares the semantic accent tokens inside its scope (they resolve where declared, the same reason the dark block re-declares them). Screenshots stay as the primary evidence; demos sit beside them. The keyboard recording plays only while visible, never under reduced motion, and has a pause button.
