@@ -59,3 +59,10 @@ After D13, a selected row sat ΔE 1.2 from a hovered row, and dark-mode hover da
 - **Owner's calls on the open questions:** light `surface-sunken` maps to the canvas gray, so table headers and footers read as a band (ΔE 3.3 from surface, was 1.5). Dark-mode alert fills stay unchanged for now.
 
 **Trade-off:** in light mode, a hovered row and the header band share the canvas gray; selection stays distinct through its stronger fill and leading rule.
+
+## D15. Figma library generated from code, within the free Starter plan
+The Figma library is built by Claude Code through the Figma MCP server (Plugin API scripts) from `figma/tokens.json`, which `figma/export-tokens.mjs` extracts from the token CSS. The code stays the source of truth; Figma mirrors it.
+- **Naming:** variables use the CSS names grouped by role (`--color-fg-muted` → `fg/fg-muted`, `--color-accent` → `accent/accent`) with `var()` code syntax; components and variants use the React names and prop values.
+- **Starter limit:** one mode per collection. Light and dark are twin collections (`Keyline / Light`, `Keyline / Dark`) with identical variable names. Components bind to Light; dark screens are clones whose bindings are swapped to the same-named Dark variables and `dark/` shadow styles.
+
+**Trade-off:** designers can't flip a frame's mode in Figma; dark mode is a generated copy. Upgrading the plan would let the two collections merge into one with two modes without renaming anything.
