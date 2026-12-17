@@ -337,3 +337,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-17: Case study (still [Proposed]) trimmed: Console moved to section 02, timeline condensed, attribution lists shortened to three items each.
 - 2026-12-17: Case study (still [Proposed]): four live demos (D16), a keyboard recording, light attribution edits (owner as subject for owner decisions; upfront panel unchanged); homepage card and reader-check draft in `docs/case-study/homepage-card.md`.
 - 2026-12-17: Case study screenshots open in the portfolio's image dialog; hero source-code link removed. [Claude]
+- 2026-12-17: Case study trimmed (API table → sentence, Create dialog and Figma DataTable images removed). [Owner] chose the cuts, [Claude] applied them.

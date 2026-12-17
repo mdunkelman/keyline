@@ -144,10 +144,7 @@
     <figcaption><b>Identities:</b> search, filter by status, sort, select rows and act on expiring credentials.</figcaption>
   </figure>
 
-  <div class="cs-shots">
-    <figure class="cs-shot"><img data-themed="console-detail" src="img/console-detail-light.webp" width="2330" height="990" loading="lazy" alt="Identity detail page for release-agent with details, usage and access cards."><figcaption><b>Identity detail:</b> credential, scopes and activity.</figcaption></figure>
-    <figure class="cs-shot cs-fit"><img src="img/console-create-light.webp" width="1100" height="1140" loading="lazy" alt="New identity dialog with name, type, owning team, environment, credential lifetime and purpose fields."><figcaption><b>Create identity:</b> a validated dialog form.</figcaption></figure>
-  </div>
+  <figure class="cs-shot"><img data-themed="console-detail" src="img/console-detail-light.webp" width="2330" height="990" loading="lazy" alt="Identity detail page for release-agent with details, usage and access cards."><figcaption><b>Identity detail:</b> credential, scopes and activity.</figcaption></figure>
 
   <figure class="cs-live cs-live-app" data-src="/keyline/#/identities">
     <div class="cs-live-bar">
@@ -260,7 +257,7 @@
     <span class="eyebrow">05 / Components</span>
     <div>
       <h2>From a visual spec to a reusable API.</h2>
-      <p>Twenty components cover actions, inputs, feedback, navigation, overlays and data. The question I kept asking was how much a component should decide for its users. Small, consistent props made the components predictable, and React Aria handles keyboard, focus and screen reader behavior so Keyline can focus on design and API.</p>
+      <p>Twenty components cover actions, inputs, feedback, navigation, overlays and data. The question I kept asking was how much a component should decide for its users. Small, consistent props made the components predictable: <code>variant</code> picks emphasis by intent, <code>size</code> keeps controls in a row aligned, <code>tone</code> maps status to one token family, and <code>isDisabled</code> and <code>isInvalid</code> follow React Aria naming. React Aria handles keyboard, focus and screen reader behavior so Keyline can focus on design and API.</p>
     </div>
   </div>
 
@@ -277,21 +274,6 @@
     </div>
     <iframe class="cs-frame" title="Live Keyline Button states" height="270" loading="lazy"></iframe>
     <figcaption><a class="link" href="/keyline/storybook/?path=/story/components-button--playground">Open the Button playground in Storybook ↗</a></figcaption>
-  </figure>
-
-  <figure class="cs-shot">
-    <h3 class="cs-sub">Shared API conventions</h3>
-    <div class="cs-scroll">
-      <table class="cs-table" role="table">
-        <thead role="rowgroup"><tr role="row"><th role="columnheader">Prop</th><th role="columnheader">Values</th><th role="columnheader">Used by</th><th role="columnheader">Why</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row"><td role="cell" data-label="Prop"><code>variant</code></td><td role="cell" data-label="Values"><code>primary · secondary · ghost · danger</code></td><td role="cell" data-label="Used by">Button, IconButton</td><td role="cell" data-label="Why">Emphasis is chosen by intent, not by color.</td></tr>
-          <tr role="row"><td role="cell" data-label="Prop"><code>size</code></td><td role="cell" data-label="Values"><code>sm · md · lg</code> (28 · 32 · 40 px)</td><td role="cell" data-label="Used by">Buttons, fields, select</td><td role="cell" data-label="Why">Controls in a row always line up.</td></tr>
-          <tr role="row"><td role="cell" data-label="Prop"><code>tone</code></td><td role="cell" data-label="Values"><code>neutral · accent · success · warning · danger · info</code></td><td role="cell" data-label="Used by">Badge, Alert, Toast</td><td role="cell" data-label="Why">Status meaning maps to one token family.</td></tr>
-          <tr role="row"><td role="cell" data-label="Prop"><code>isDisabled</code>, <code>isInvalid</code></td><td role="cell" data-label="Values">boolean</td><td role="cell" data-label="Used by">All interactive components</td><td role="cell" data-label="Why">Follows React Aria naming, so behavior and styling share one state model.</td></tr>
-        </tbody>
-      </table>
-    </div>
   </figure>
 
   <div class="cs-decision">
@@ -379,10 +361,7 @@
 
   <figure class="cs-shot is-elevated cs-native"><img src="img/figma-identities.webp" width="864" height="623" loading="lazy" alt="Figma frame of the Keyline Console Identities screen assembled from library component instances: sidebar, stats, warning alert, tabs, filter toolbar and a ten-row identities table."><figcaption><b>The Identities screen in Figma,</b> assembled from library instances (sidebar, alert, tabs, fields, table rows) and bound to the same variables as the code.</figcaption></figure>
 
-  <div class="cs-grid-2">
-    <figure class="cs-shot"><img src="img/figma-button.webp" width="563" height="596" loading="lazy" alt="Figma Button component documentation: a variant grid of primary, secondary, ghost and danger buttons across sizes and states, with When to use, Anatomy and Accessibility notes."><figcaption><b>Button:</b> 48 variants (variant × size × state) with label and icon properties, and the same usage notes as Storybook.</figcaption></figure>
-    <figure class="cs-shot"><img src="img/figma-datatable.webp" width="779" height="758" loading="lazy" alt="Figma DataTable documentation: header cells, header and footer, and row variants for default, hover and selected states, composed into a table."><figcaption><b>DataTable:</b> header, row and footer parts with default, hover and selected states, composed into the table the Console uses.</figcaption></figure>
-  </div>
+  <figure class="cs-shot cs-fit"><img src="img/figma-button.webp" width="563" height="596" loading="lazy" alt="Figma Button component documentation: a variant grid of primary, secondary, ghost and danger buttons across sizes and states, with When to use, Anatomy and Accessibility notes."><figcaption><b>Button:</b> 48 variants (variant × size × state) with label and icon properties, and the same usage notes as Storybook.</figcaption></figure>
 
   <div class="cs-scroll">
     <table class="cs-table" role="table">
