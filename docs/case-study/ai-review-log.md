@@ -37,3 +37,7 @@ Cases where generated code or config was wrong and was corrected. Format: **what
 - **What:** After the switch to Monochrome Ink, the Button story docs still said "Amber fill, dark text."
 - **Why it mattered:** Generated docs drifted from the tokens without any test failing; found while capturing Storybook screenshots for the case study.
 - **Fix:** Rewrote it as "Solid ink fill (the accent), inverse text." Docs prose that names a color is now treated like any other claim to verify.
+
+- **What:** The Accent switcher story, which the case study embeds as a live demo, had a `play` function that clicked Indigo, then Ink, every time the story loaded.
+- **Why it mattered:** Those clicks moved focus into the iframe, so the browser scrolled the case study down to the demo, most visibly after a refresh in sections 3–5 (the owner reported it). The demo also always opened on Ink instead of its untouched default state.
+- **Fix:** The embedded story no longer has a `play` function; the same test moved to a separate "Accent switcher (interaction test)" story. Rule: stories embedded on other pages must not have `play` functions.

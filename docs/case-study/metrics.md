@@ -3,10 +3,10 @@
 | Metric | Value |
 |---|---|
 | Component folders | 19 (20 exported components incl. IconButton, SearchField) |
-| Stories | 85 across 22 story files (Foundations/Showcase for the case-study hero; Foundations/Accent switcher for its live demo) |
+| Stories | 86 across 22 story files (Foundations/Showcase for the case-study hero; Foundations/Accent switcher for its live demo) |
 | Interaction tests (`play` functions) | 34, including 2 end-to-end app flows |
-| Accessibility | axe runs on all 85 stories and fails the run on violations; 12 stories render the dark theme |
-| Test result | 85 / 85 passing (2026-12-17) |
+| Accessibility | axe runs on all 86 stories and fails the run on violations; 12 stories render the dark theme |
+| Test result | 86 / 86 passing (2026-12-17) |
 | A11y issues found and fixed | 7 (see a11y-findings.md) |
 | Semantic token declarations | 98 `--color-*` lines across light and dark |
 | Brand layer | 9 `--kl-brand-*` variables per theme (accent-subtle-hover added in D14); the only place an accent is defined |
