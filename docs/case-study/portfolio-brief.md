@@ -334,3 +334,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-16: Styling review approved and shipped (D14, O12); owner's header-band and alert decisions recorded; Figma library set as next (O13); metrics updated.
 - 2026-12-17: Figma library recorded as done (D15, O13) with the dark-copy fix pending; case-study revision recorded (O14, [Proposed] until owner approval); metrics updated to 83 stories; AI review log entries 12–13.
 - 2026-12-17: Case study (still [Proposed]) revised after owner feedback: centered layout, larger supporting text, full-resolution screenshots one per row, tap-to-enlarge.
+- 2026-12-17: Case study (still [Proposed]) trimmed: Console moved to section 02, timeline condensed, attribution lists shortened to three items each.

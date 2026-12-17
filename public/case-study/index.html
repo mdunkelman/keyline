@@ -65,12 +65,12 @@
   <button class="chapter-nav-toggle" type="button" aria-expanded="false">On this page</button>
   <div class="chapter-nav-links">
     <a href="#why" data-target="why" title="Why Keyline"><span>01</span>Why Keyline</a>
-    <a href="#system" data-target="system" title="The system"><span>02</span>The system</a>
-    <a href="#foundations" data-target="foundations" title="Foundations"><span>03</span>Foundations</a>
-    <a href="#components" data-target="components" title="Components"><span>04</span>Components</a>
-    <a href="#quality" data-target="quality" title="Quality"><span>05</span>Quality</a>
-    <a href="#figma" data-target="figma" title="Figma"><span>06</span>Figma</a>
-    <a href="#console" data-target="console" title="Console"><span>07</span>Console</a>
+    <a href="#console" data-target="console" title="Console"><span>02</span>Console</a>
+    <a href="#system" data-target="system" title="The system"><span>03</span>The system</a>
+    <a href="#foundations" data-target="foundations" title="Foundations"><span>04</span>Foundations</a>
+    <a href="#components" data-target="components" title="Components"><span>05</span>Components</a>
+    <a href="#quality" data-target="quality" title="Quality"><span>06</span>Quality</a>
+    <a href="#figma" data-target="figma" title="Figma"><span>07</span>Figma</a>
     <a href="#reflection" data-target="reflection" title="Reflection"><span>08</span>Reflection</a>
   </div>
 </nav>
@@ -92,21 +92,17 @@
     <div>
       <h3>What I did</h3>
       <ul>
-        <li>Set the brief, scope cuts and quality bar, including WCAG 2.2 AA and no hardcoded values</li>
+        <li>Set the brief, the quality bar (WCAG 2.2 AA, no hardcoded values) and the rules the agent followed</li>
         <li>Chose the visual direction, the color system and the example product</li>
-        <li>Wrote the project rules the agent had to follow</li>
-        <li>Reviewed rendered results in light and dark, and made the decisions at each milestone</li>
-        <li>Flagged problems, for example a biased palette comparison and a selection state that had lost its contrast</li>
+        <li>Reviewed every result in light and dark, made the decisions and flagged problems, such as a biased palette comparison and a selection state that had lost its contrast</li>
       </ul>
     </div>
     <div>
       <h3>What Claude Code did</h3>
       <ul>
         <li>Generated the tokens, components, stories, tests, Console and Figma library</li>
-        <li>Proposed the architecture; I approved React Aria in place of Radix</li>
-        <li>Built the comparison studies and measured contrast and color difference</li>
-        <li>Ran the verification loop: type checks, browser tests with axe, screenshot review</li>
-        <li>Kept the decision log and the record of its own corrected mistakes</li>
+        <li>Proposed the architecture (I approved React Aria in place of Radix), built the comparison studies and measured contrast</li>
+        <li>Ran the verification loop (type checks, browser tests with axe, screenshot review) and logged its own corrected mistakes</li>
       </ul>
     </div>
   </div>
@@ -120,40 +116,53 @@
 
   <div>
     <h3 class="cs-sub">How the project progressed</h3>
-    <ol class="cs-timeline">
-      <li>
-        <span class="n">01</span>
-        <div><h3>Three visual directions on identical markup</h3><p>I compared Ledger, Meridian and Basalt rendered on the same screens. I chose Basalt (graphite, amber, Geist) and kept Ledger's mono table headers.</p></div>
-        <p class="learned"><b>What I learned</b>Comparing directions in the real medium, at real density, settles debates faster than mood boards.</p>
-      </li>
-      <li>
-        <span class="n">02</span>
-        <div><h3>Tokens, 20 components and a Console, deployed</h3><p>Primitive and semantic tokens, React Aria components, Storybook docs and the Keyline Console went live on GitHub Pages in one day.</p></div>
-        <p class="learned"><b>What I learned</b>Speed came from constraints written down up front: what "done" means for a component, which states every control needs.</p>
-      </li>
-      <li>
-        <span class="n">03</span>
-        <div><h3>Re-examining the palette on the real app</h3><p>Seeing it live, I wasn't sold on amber. Two studies followed. I noticed the tinted backgrounds were biasing the first one, so the second put every accent on one neutral foundation.</p></div>
-        <p class="learned"><b>What I learned</b>Color has to be evaluated against a fixed context. Changing two variables at once hides the answer.</p>
-      </li>
-      <li>
-        <span class="n">04</span>
-        <div><h3>A styling review before Figma</h3><p>I asked for a typography, spacing and state review and flagged the selection state. I approved 15 changes after reviewing before-and-after renders.</p></div>
-        <p class="learned"><b>What I learned</b>A token change ripples. Removing hue from the accent quietly removed a state cue.</p>
-      </li>
-      <li>
-        <span class="n">05</span>
-        <div><h3>Bringing the system into Figma</h3><p>The library was generated from the code's tokens and components, so names and values match. Figma's free plan forced a workaround for light and dark themes.</p></div>
-        <p class="learned"><b>What I learned</b>Parity is a naming problem before it is a tooling problem.</p>
-      </li>
+    <ol class="cs-steps">
+      <li><span class="n">01</span><h3>Three directions, one markup</h3><p>Ledger, Meridian and Basalt compared on the same screens. I chose Basalt and kept Ledger's mono table headers.</p><p class="learned"><b>Learned</b>Comparing in the real medium settles debates faster than mood boards.</p></li>
+      <li><span class="n">02</span><h3>Shipped in a day</h3><p>Tokens, 20 components, Storybook and the Console went live on GitHub Pages.</p><p class="learned"><b>Learned</b>Speed came from writing down what "done" means up front.</p></li>
+      <li><span class="n">03</span><h3>Palette re-examined</h3><p>I wasn't sold on amber. Two studies on the real app; the second put every accent on one neutral foundation.</p><p class="learned"><b>Learned</b>Judge color against a fixed context.</p></li>
+      <li><span class="n">04</span><h3>Styling review</h3><p>I flagged the selection state and approved 15 changes from before-and-after renders.</p><p class="learned"><b>Learned</b>A token change ripples: removing hue removed a state cue.</p></li>
+      <li><span class="n">05</span><h3>Figma library</h3><p>Generated from the code's tokens and components, so names and values match.</p><p class="learned"><b>Learned</b>Parity is a naming problem before it is a tooling problem.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- 02 -->
+<section class="v7-section" id="console">
+  <div class="v7-heading">
+    <span class="eyebrow">02 / The product</span>
+    <div>
+      <h2>Keyline Console.</h2>
+      <p>Components that look right in isolation can still fail together, so the system needed a real product. I chose a domain I know well, identity management for AI agents, service accounts and API keys, and had the Console built entirely from the library. It uses simulated data, with a demo menu for latency, errors and empty states.</p>
+    </div>
+  </div>
+
+  <figure class="cs-shot is-elevated">
+    <div class="cs-toggle" role="group" aria-label="Console theme">
+      <button type="button" aria-pressed="true" data-theme-set="light">Light</button>
+      <button type="button" aria-pressed="false" data-theme-set="dark">Dark</button>
+    </div>
+    <img data-themed="console-identities" src="img/console-identities-light.webp" width="2880" height="1800" loading="lazy" alt="Keyline Console Identities screen: sidebar navigation, summary stats, an alert about four expiring credentials, tabs for agents, service accounts and API keys, a filter toolbar and a table of identities with scopes, last used, expiry and status.">
+    <figcaption><b>Identities:</b> search, filter by status, sort, select rows and act on expiring credentials.</figcaption>
+  </figure>
+
+  <div class="cs-shots">
+    <figure class="cs-shot"><img data-themed="console-detail" src="img/console-detail-light.webp" width="2330" height="990" loading="lazy" alt="Identity detail page for release-agent with details, usage and access cards."><figcaption><b>Identity detail:</b> credential, scopes and activity.</figcaption></figure>
+    <figure class="cs-shot cs-fit"><img src="img/console-create-light.webp" width="1100" height="1140" loading="lazy" alt="New identity dialog with name, type, owning team, environment, credential lifetime and purpose fields."><figcaption><b>Create identity:</b> a validated dialog form.</figcaption></figure>
+  </div>
+
+  <details class="cs-extra">
+    <summary>Use the live Console here <small>Interactive, simulated data</small></summary>
+    <div class="cs-extra-body">
+      <iframe class="cs-frame" id="cs-console" title="Live Keyline Console" height="680" loading="lazy" data-src="/keyline/"></iframe>
+      <a class="link" href="/keyline/">Open the full application ↗</a>
+    </div>
+  </details>
+</section>
+
+<!-- 03 -->
 <section class="v7-section" id="system">
   <div class="v7-heading">
-    <span class="eyebrow">02 / The system</span>
+    <span class="eyebrow">03 / The system</span>
     <div>
       <h2>One source of truth, five deliverables.</h2>
       <p>A design system is more than its components. I wanted to work through the whole lifecycle: defining decisions as tokens, encoding them in components, documenting and testing them, mirroring them for designers and proving them in a product. The code is the source of truth; every other deliverable is derived from it or checked against it.</p>
@@ -187,10 +196,10 @@
   </div>
 </section>
 
-<!-- 03 -->
+<!-- 04 -->
 <section class="v7-section" id="foundations">
   <div class="v7-heading">
-    <span class="eyebrow">03 / Foundations</span>
+    <span class="eyebrow">04 / Foundations</span>
     <div>
       <h2>A neutral foundation, with color reserved for meaning.</h2>
       <p>Geist sets the interface and Geist Mono marks machine values such as IDs, scopes and keys. Surfaces stay neutral, so the only hues on screen are status colors. That keeps "this needs your attention" unmistakable in a dense admin interface.</p>
@@ -198,8 +207,8 @@
   </div>
 
   <div class="cs-shots">
-    <figure class="cs-shot"><img src="img/sb-color.webp" width="2240" height="1066" loading="lazy" alt="Storybook Foundations / Color page listing surface tokens such as canvas, surface, surface-sunken and surface-raised with their usage and resolved hex values."><figcaption><b>Color tokens in Storybook.</b> Each swatch reads its value from the live CSS, so the docs can't drift from the code.</figcaption></figure>
-    <figure class="cs-shot"><img src="img/sb-typography.webp" width="2240" height="1066" loading="lazy" alt="Storybook Foundations / Typography page showing the type scale from text-3xl to text-md with sizes, line heights and roles."><figcaption><b>Type scale and roles.</b> A 13px base suits dense admin screens; longer reading text steps up to 14px.</figcaption></figure>
+    <figure class="cs-shot"><img src="img/sb-color.webp" width="2240" height="880" loading="lazy" alt="Storybook Foundations / Color page listing surface tokens such as canvas, surface, surface-sunken and surface-raised with their usage and resolved hex values."><figcaption><b>Color tokens in Storybook.</b> Each swatch reads its value from the live CSS, so the docs can't drift from the code.</figcaption></figure>
+    <figure class="cs-shot"><img src="img/sb-typography.webp" width="2240" height="810" loading="lazy" alt="Storybook Foundations / Typography page showing the type scale from text-3xl to text-md with sizes, line heights and roles."><figcaption><b>Type scale and roles.</b> A 13px base suits dense admin screens; longer reading text steps up to 14px.</figcaption></figure>
   </div>
 
   <figure class="cs-shot">
@@ -234,17 +243,17 @@
   </div>
 </section>
 
-<!-- 04 -->
+<!-- 05 -->
 <section class="v7-section" id="components">
   <div class="v7-heading">
-    <span class="eyebrow">04 / Components</span>
+    <span class="eyebrow">05 / Components</span>
     <div>
       <h2>From a visual spec to a reusable API.</h2>
       <p>Twenty components cover actions, inputs, feedback, navigation, overlays and data. The question I kept asking was how much a component should decide for its users. Small, consistent props made the components predictable, and React Aria handles keyboard, focus and screen reader behavior so Keyline can focus on design and API.</p>
     </div>
   </div>
 
-  <figure class="cs-shot is-elevated"><img src="img/sb-button-docs.webp" width="2120" height="1640" loading="lazy" alt="Storybook Button documentation page: usage guidance for primary, secondary, ghost and danger variants, a live example and a props table with variant, size, iconStart and iconEnd."><figcaption><b>Button documentation in Storybook.</b> Usage guidance, a live example and the props table are generated from the component's types.</figcaption></figure>
+  <figure class="cs-shot is-elevated"><img src="img/sb-button-docs.webp" width="2120" height="1090" loading="lazy" alt="Storybook Button documentation page: usage guidance for primary, secondary, ghost and danger variants, a live example and a props table with variant, size, iconStart and iconEnd."><figcaption><b>Button documentation in Storybook.</b> Usage guidance and a live example; the props table below it is generated from the component's types.</figcaption></figure>
 
   <figure class="cs-shot">
     <h3 class="cs-sub">Shared API conventions</h3>
@@ -295,10 +304,10 @@
   </details>
 </section>
 
-<!-- 05 -->
+<!-- 06 -->
 <section class="v7-section" id="quality">
   <div class="v7-heading">
-    <span class="eyebrow">05 / Quality</span>
+    <span class="eyebrow">06 / Quality</span>
     <div>
       <h2>Verified, not assumed.</h2>
       <p>Every Storybook story doubles as a browser test, and axe fails the run on any accessibility violation. Interaction tests drive real flows with the keyboard and mouse. For me this changed what "reviewed" means. A design can look right and still be wrong for a keyboard or screen reader user.</p>
@@ -307,7 +316,7 @@
 
   <div class="cs-shots">
     <figure class="cs-shot"><img src="img/sb-datatable-a11y.webp" width="2280" height="874" loading="lazy" alt="Two crops of one Storybook screen: the DataTable story with a filter toolbar, and below it the accessibility panel with 0 violations and 26 passing checks."><figcaption><b>Accessibility panel</b> (the story above, its panel below): 0 violations, 26 passing checks for the DataTable with a filter toolbar.</figcaption></figure>
-    <figure class="cs-shot"><img src="img/sb-flow-tests.webp" width="2280" height="1720" loading="lazy" alt="Storybook interactions panel showing a passing end-to-end test that creates an identity in the Keyline Console and grants it scopes."><figcaption><b>Interaction test:</b> an end-to-end "create identity" flow in the Console, step by step, passing.</figcaption></figure>
+    <figure class="cs-shot"><img src="img/sb-flow-tests.webp" width="2280" height="1140" loading="lazy" alt="Storybook interactions panel showing a passing end-to-end test that creates an identity in the Keyline Console and grants it scopes."><figcaption><b>Interaction test:</b> an end-to-end "create identity" flow in the Console, step by step, passing.</figcaption></figure>
   </div>
 
   <figure class="cs-shot">
@@ -326,10 +335,10 @@
   </figure>
 </section>
 
-<!-- 06 -->
+<!-- 07 -->
 <section class="v7-section" id="figma">
   <div class="v7-heading">
-    <span class="eyebrow">06 / Figma library</span>
+    <span class="eyebrow">07 / Figma library</span>
     <div>
       <h2>Bringing the system back into Figma.</h2>
       <p>Having started in code, I wanted designers to be able to work with the same decisions. The library was generated from the repository: a script exports the token CSS, and Claude Code built the variables, styles and components through Figma's plugin API. Figma names match the CSS variable names and the React props.</p>
@@ -359,39 +368,6 @@
   <p class="v8-note"><strong>Working within constraints.</strong> Figma's free Starter plan allows one mode per variable collection, so light and dark are twin collections with identical names, and dark screens are generated by swapping bindings. Sync is a script run on change, and full Figma-to-code parity hasn't been verified yet.</p>
 </section>
 
-<!-- 07 -->
-<section class="v7-section" id="console">
-  <div class="v7-heading">
-    <span class="eyebrow">07 / In practice</span>
-    <div>
-      <h2>Keyline Console.</h2>
-      <p>Components that look right in isolation can still fail together. I chose a domain I know well, identity management for AI agents, service accounts and API keys, and had the Console built entirely from the library. It uses simulated data, with a demo menu for latency, errors and empty states.</p>
-    </div>
-  </div>
-
-  <figure class="cs-shot is-elevated">
-    <div class="cs-toggle" role="group" aria-label="Console theme">
-      <button type="button" aria-pressed="true" data-theme-set="light">Light</button>
-      <button type="button" aria-pressed="false" data-theme-set="dark">Dark</button>
-    </div>
-    <img data-themed="console-identities" src="img/console-identities-light.webp" width="2880" height="1800" loading="lazy" alt="Keyline Console Identities screen: sidebar navigation, summary stats, an alert about four expiring credentials, tabs for agents, service accounts and API keys, a filter toolbar and a table of identities with scopes, last used, expiry and status.">
-    <figcaption><b>Identities:</b> search, filter by status, sort, select rows and act on expiring credentials.</figcaption>
-  </figure>
-
-  <div class="cs-shots">
-    <figure class="cs-shot"><img data-themed="console-detail" src="img/console-detail-light.webp" width="2330" height="990" loading="lazy" alt="Identity detail page for release-agent with details, usage and access cards."><figcaption><b>Identity detail:</b> credential, scopes and activity.</figcaption></figure>
-    <figure class="cs-shot"><img src="img/console-audit-light.webp" width="2330" height="1430" loading="lazy" alt="Audit log table listing actors, actions, targets, source IPs and allowed or denied outcomes."><figcaption><b>Audit log:</b> every decision, attributable.</figcaption></figure>
-    <figure class="cs-shot cs-fit"><img src="img/console-create-light.webp" width="1100" height="1140" loading="lazy" alt="New identity dialog with name, type, owning team, environment, credential lifetime and purpose fields."><figcaption><b>Create identity:</b> a validated dialog form.</figcaption></figure>
-  </div>
-
-  <details class="cs-extra">
-    <summary>Use the live Console here <small>Interactive, simulated data</small></summary>
-    <div class="cs-extra-body">
-      <iframe class="cs-frame" id="cs-console" title="Live Keyline Console" height="680" loading="lazy" data-src="/keyline/"></iframe>
-      <a class="link" href="/keyline/">Open the full application ↗</a>
-    </div>
-  </details>
-</section>
 </article>
 
 <!-- 08 -->

@@ -16,6 +16,6 @@
 | Example app source | ~1,700 lines |
 | App bundle | JS 636 kB (191 kB gzip) · CSS 53 kB (10.5 kB gzip), after D14 |
 | Selection vs surface (ΔE) | 2.8 → 7.2 light, 3.4 → 6.3 dark (D14); leading rule 13.3:1 light, 11.5:1 dark |
-| Case-study page | 8 sections; 21 real screenshots (re-cropped at 2x, see journal); 0 broken images, 0 console errors and no horizontal overflow at 1440 px and on iPhone 13 |
+| Case-study page | 8 sections; 20 real screenshots (re-cropped at 2x, see journal); 0 broken images, 0 console errors and no horizontal overflow at 1440 px and on iPhone 13 |
 
 Not yet measured: Lighthouse scores for the deployed app (run after deploy).
