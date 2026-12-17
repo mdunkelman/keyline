@@ -115,7 +115,7 @@
   const openImage = (img) => {
     returnFocus = img
     const cap = img.closest('figure')?.querySelector('figcaption')
-    const title = cap?.querySelector('b')?.textContent.replace(/[:.,]\s*$/, '') || 'Keyline'
+    const title = cap?.querySelector('b')?.textContent.replace(/[:.,]\s*$/, '') || img.closest('figure')?.querySelector('.cs-chip')?.textContent || 'Keyline'
     const text = cap ? cap.textContent.replace(cap.querySelector('b')?.textContent ?? '', '').trim() : ''
     dialog.querySelector('#dialog-title').textContent = title
     caption.textContent = text.charAt(0).toUpperCase() + text.slice(1)

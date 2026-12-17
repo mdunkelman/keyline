@@ -65,3 +65,9 @@
 - Trimmed the case study at the owner's request: removed the API conventions table (now one sentence in the Components intro), the Create identity screenshot and the Figma DataTable image. The Figma Button image is now a single, width-capped figure.
 - Second trim: the live Button demo now stands alone (the Storybook docs screenshot is gone; its link goes to the Button docs page), and the Figma counts table became one sentence in that chapter's intro.
 - Replaced the low-res Figma images with the owner's 2x exports (Identities, Button) and added the Figma Color foundations page (cropped above status colors) in place of a variables-panel screenshot.
+- Case study batch (owner-approved list of eight):
+  - Console intro now says plainly that it is a made-up product for a fictional company. Desktop shows the live app only; phones show the screenshots only.
+  - Technology strip has gray logos (Simple Icons, CC0, inline SVG). React Aria, Playwright and axe have no Simple Icons entry, so they get a neutral two-letter mark instead of an invented logo.
+  - "Why monochrome?" opens with the amber first pass, labels the pair "First pass · Amber" and "Shipped · Monochrome Ink" with color chips, and shows them side by side, cropped to the button and warning.
+  - Selection before/after cropped to the four rows around the selection and placed side by side.
+  - Figma Identities image removed (it duplicated the Console screenshot); the intro mentions the rebuilt screen instead.

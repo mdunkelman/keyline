@@ -340,3 +340,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-17: Case study trimmed (API table → sentence, Create dialog and Figma DataTable images removed). [Owner] chose the cuts, [Claude] applied them.
 - 2026-12-17: Button docs screenshot removed in favour of the live demo; Figma counts table folded into one sentence. [Owner] chose, [Claude] applied.
 - 2026-12-17: Figma section uses the owner's high-res exports: Identities, Button, and the Color foundations page. [Owner] exported, [Claude] placed.
+- 2026-12-17: Case study: made-up-product framing, desktop/mobile Console split, tech logos, clearer amber first pass, side-by-side before/after pairs, Figma Identities image removed. [Owner] chose, [Claude] applied.

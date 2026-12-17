@@ -69,3 +69,6 @@ The Figma library is built by Claude Code through the Figma MCP server (Plugin A
 
 ## D16. Case-study live demos run real Storybook stories
 The case study embeds Storybook stories (Button states, DataTable selection, an accent switcher) and the Console itself rather than recreating them, so every interactive element is the shipped code. Alternative accents for the switcher live in `src/docs/brand-variants.css`, a docs-only file that overrides only the `--kl-brand-*` layer and re-declares the semantic accent tokens inside its scope (they resolve where declared, the same reason the dark block re-declares them). Screenshots stay as the primary evidence; demos sit beside them. The keyboard recording plays only while visible, never under reduced motion, and has a pause button.
+
+## D17. Case study: one view per screen size, monochrome logos
+The Console shows the live app on desktop and screenshots on phones, so readers never see the same screen twice. Tool logos are single-color inline SVGs from Simple Icons (CC0) so they don't compete with the editorial palette or the monochrome story; tools without an icon get a neutral two-letter mark rather than an improvised logo.
