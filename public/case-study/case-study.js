@@ -86,3 +86,17 @@
     sync()
   }
 })()
+
+// Open any screenshot at full size (useful on phones, where wide UI shots are small).
+// The href is read at click time so it follows the Light/Dark toggles.
+document.querySelectorAll('.cs-shot img, .cs-hero-figure img').forEach((img) => {
+  const a = document.createElement('a')
+  a.className = 'cs-zoom'
+  a.target = '_blank'
+  a.rel = 'noopener'
+  a.href = img.getAttribute('src')
+  a.setAttribute('aria-label', `Open full-size image: ${img.alt}`)
+  a.addEventListener('click', () => { a.href = img.currentSrc || img.src })
+  img.replaceWith(a)
+  a.append(img)
+})
