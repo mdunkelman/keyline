@@ -13,3 +13,9 @@ The existing homepage, unchanged, with a compact Independent Work section under 
 ## grid-2-3/ (kept for later)
 
 An alternative layout for the whole work section. SSO and Developer Portal sit in a top row of two and the other three case studies in a row of three, with labels, titles, descriptions and CTAs aligned row by row. SSO moves to first place (numbered 01), gets a lilac thumbnail panel, and its screens are enlarged 12% on tablet and desktop. The compact Keyline row sits underneath. Set aside in favour of the existing layout, which has been working well in interviews.
+
+### independent-full-scale/thumbnail-options/
+
+Two lighter treatments for the Keyline thumbnail, replacing the dark panel. Layout, typography and spacing are unchanged. Run with `V=a node mockup.js` or `V=b node mockup.js`.
+- **a-ivory:** no panel; the image sits directly on the page background with a soft shadow.
+- **b-gray:** a light neutral gray panel (#e7e6e2) with less padding, so the image fills the full width of the thumbnail.
