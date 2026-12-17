@@ -8,7 +8,7 @@ import { IconButton } from './IconButton'
 /**
  * Buttons trigger actions. Keyline has four emphasis levels:
  *
- * - **Primary**: the single most important action in a view. Amber fill, dark text.
+ * - **Primary**: the single most important action in a view. Solid ink fill (the accent), inverse text.
  * - **Secondary**: the default for most actions.
  * - **Ghost**: low-emphasis actions in dense areas such as toolbars and table rows.
  * - **Danger**: destructive actions, usually inside a confirmation dialog.
