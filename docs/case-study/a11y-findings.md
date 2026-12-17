@@ -22,3 +22,7 @@ Found by automated story tests (axe and interaction tests). Each one is real and
 ## Not yet done
 - Manual screen reader passes (VoiceOver and NVDA).
 - Windows High Contrast / forced-colors review.
+
+### Case study page (2026-12-17)
+- **Stacked tables on mobile:** the four comparison tables were cut off at 390 px, so below 760 px they now stack as labelled rows. CSS `display: block` can drop table semantics in some browsers, so the tables carry explicit `table`/`row`/`columnheader`/`cell` roles. Found in the rendered mobile review.
+- **axe (WCAG 2.2 AA rules) on the page, desktop and iPhone 13:** one result, `color-contrast` on the footer's large "MD" monogram. It is `aria-hidden` decoration from the shared portfolio footer, which WCAG 1.4.3 exempts; left unchanged and noted for the portfolio itself.

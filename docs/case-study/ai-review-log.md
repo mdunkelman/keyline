@@ -26,3 +26,14 @@ Cases where generated code or config was wrong and was corrected. Format: **what
 - **Why it mattered:** Selection was ΔE 1.2 from hover, and in dark mode the two moved in opposite directions. The trade-off was logged at the time but not fixed; the owner flagged it when requesting the styling review.
 - **Fix:** D14: dedicated row and selection state tokens plus a structural leading rule. Checking the brand contract on the new fill also caught `accent-text` at 4.12:1, fixed by moving it to ink-700.
 - **Lesson:** removing hue removes a state cue; states need structure, not just a different fill.
+
+### 12. Case-study Button demo always rendered disabled
+- **What:** The first portfolio case study built the Storybook URL as `isDisabled:false`. Storybook reads a bare `false` in URL args as a non-empty string, so after any control change the button rendered disabled.
+- **Why it mattered:** The page's one interactive demo contradicted its own controls; found while reviewing the rendered page, not from the code.
+- **Fix:** Booleans are sent as `!true` / `!false`, the syntax Storybook expects for URL args.
+- **Lesson:** check the rendered result for every state a control can produce, not only the first load.
+
+### 13. Button docs still described the amber palette
+- **What:** After the switch to Monochrome Ink, the Button story docs still said "Amber fill, dark text."
+- **Why it mattered:** Generated docs drifted from the tokens without any test failing; found while capturing Storybook screenshots for the case study.
+- **Fix:** Rewrote it as "Solid ink fill (the accent), inverse text." Docs prose that names a color is now treated like any other claim to verify.

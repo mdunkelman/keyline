@@ -1,12 +1,12 @@
-# Metrics (measured 2026-12-16)
+# Metrics (measured 2026-12-16; updated 2026-12-17)
 
 | Metric | Value |
 |---|---|
 | Component folders | 19 (20 exported components incl. IconButton, SearchField) |
-| Stories | 82 across 20 story files |
+| Stories | 83 across 21 story files (the Foundations/Showcase story was added for the case-study hero) |
 | Interaction tests (`play` functions) | 33, including 2 end-to-end app flows |
-| Accessibility | axe runs on all 82 stories and fails the run on violations; 11 stories render the dark theme |
-| Test result | 82 / 82 passing (run twice in a row with no flakes) |
+| Accessibility | axe runs on all 83 stories and fails the run on violations; 11 stories render the dark theme |
+| Test result | 83 / 83 passing (2026-12-17) |
 | A11y issues found and fixed | 7 (see a11y-findings.md) |
 | Semantic token declarations | 98 `--color-*` lines across light and dark |
 | Brand layer | 9 `--kl-brand-*` variables per theme (accent-subtle-hover added in D14); the only place an accent is defined |
@@ -16,5 +16,6 @@
 | Example app source | ~1,700 lines |
 | App bundle | JS 636 kB (191 kB gzip) · CSS 53 kB (10.5 kB gzip), after D14 |
 | Selection vs surface (ΔE) | 2.8 → 7.2 light, 3.4 → 6.3 dark (D14); leading rule 13.3:1 light, 11.5:1 dark |
+| Case-study page | 8 sections; 21 real screenshots (1.4 MB WebP); 0 broken images, 0 console errors and no horizontal overflow at 1440 px and on iPhone 13 |
 
 Not yet measured: Lighthouse scores for the deployed app (run after deploy).
