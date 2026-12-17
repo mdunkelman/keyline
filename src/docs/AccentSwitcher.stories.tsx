@@ -136,8 +136,15 @@ function Switcher() {
   )
 }
 
+// No play function here: the case study embeds this story, and a play
+// function's clicks would move focus into the iframe and scroll the host page.
 export const AccentSwitcher = meta.story({
   name: 'Accent switcher',
+  render: () => <Switcher />,
+})
+
+export const AccentSwitcherInteraction = meta.story({
+  name: 'Accent switcher (interaction test)',
   render: () => <Switcher />,
   play: async ({ canvas, userEvent }) => {
     const indigo = canvas.getByRole('button', { name: 'Indigo' })
