@@ -186,9 +186,9 @@
 /* Decision blocks stack: text first, then full-width before/after evidence. */
 .cs-decision { grid-template-columns: 1fr !important; }
 .cs-decision > :first-child { max-width: 760px; }
-.cs-zoom { display: block; cursor: zoom-in; border-radius: 8px; }
-.cs-zoom:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 3px; }
-@media (max-width: 760px) { .cs-shot figcaption::after { content: " Tap the image to enlarge."; } }
+.cs-zoomable { cursor: zoom-in; }
+.cs-zoomable:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 3px; }
+@media (max-width: 760px) { .cs-shot figcaption::after { content: " Tap the image to expand."; } }
 /* Progression as a compact five-step strip */
 .cs-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--cs-line); }
 .cs-steps li { padding: 16px 18px 4px 0; display: grid; align-content: start; gap: 6px; }
