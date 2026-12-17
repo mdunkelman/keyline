@@ -72,3 +72,8 @@ The case study embeds Storybook stories (Button states, DataTable selection, an 
 
 ## D17. Case study: one view per screen size, monochrome logos
 The Console shows the live app on desktop and screenshots on phones, so readers never see the same screen twice. Tool logos are single-color inline SVGs from Simple Icons (CC0) so they don't compete with the editorial palette or the monochrome story; tools without an icon get a neutral two-letter mark rather than an improvised logo.
+
+## D18. Homepage: keep the existing layout, add Keyline as a compact row
+Keyline goes on the portfolio homepage as a small Independent Work row under the PTC case studies: a thumbnail about a third of the content width with the text beside it, the dark treatment only on the thumbnail. Its title matches the size of the PTC titles in the 2–3 grid mockup, smaller than the titles on the existing homepage. The existing PTC section stays exactly as it is.
+
+**Trade-off:** a 2–3 grid would have made the page shorter and given SSO more prominence, but the current layout has been working in interviews and carries the site's editorial character. The grid mockups are kept in `docs/case-study/homepage-mockups/grid-2-3/`.

@@ -3,6 +3,8 @@
 The portfolio repository is not modified from this project. When the case study is approved,
 paste one of these into `index.html` of the portfolio yourself.
 
+> Update 2026-12-17: the owner has chosen a compact Independent Work row under the existing PTC section. See `homepage-mockups/compact-independent/`. The options below predate that choice; the paste-in code will be rewritten once the mockup is approved.
+
 ## Option A: an "Independent work" section after the PTC stories (smallest change)
 
 Insert after the closing `</section>` of `<section class="home-work shell" id="work">`:

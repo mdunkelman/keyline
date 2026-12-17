@@ -342,3 +342,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-17: Figma section uses the owner's high-res exports: Identities, Button, and the Color foundations page. [Owner] exported, [Claude] placed.
 - 2026-12-17: Case study: made-up-product framing, desktop/mobile Console split, tech logos, clearer amber first pass, side-by-side before/after pairs, Figma Identities image removed. [Owner] chose, [Claude] applied.
 - 2026-12-17: Case study shows the full palette (labelled ramps), the first-pass vs shipped palettes, and Figma accent/status colors. Storybook ramps labelled by job. [Owner] raised the gap, [Claude] built it.
+- 2026-12-17: Homepage mockups saved: the existing layout plus a compact Independent Work row (current choice), and the 2–3 grid kept for later. Nothing applied to the portfolio. [Owner] directed and chose, [Claude] built the mockups.
