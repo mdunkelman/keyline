@@ -1,5 +1,7 @@
 # Homepage placement (paste-in for the owner)
 
+> Applied 2026-12-17 as portfolio commit 382d2c0 on `master`, with the owner's explicit one-time permission. Revert with `git revert 382d2c0`.
+
 The portfolio repository is not modified from this project. The owner pastes these changes in.
 Approved mockup: `homepage-mockups/final/`. Code: `homepage-mockups/final/paste-in/`.
 

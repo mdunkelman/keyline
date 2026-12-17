@@ -346,3 +346,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-17: Homepage mockup updated: Keyline uses the same card scale as the PTC case studies in its own Independent Work section. Nothing applied to the portfolio. [Owner] directed, [Claude] built the mockup.
 - 2026-12-17: Homepage mockup approved in direction: Keyline at PTC card scale with a light gray thumbnail and a shorter description. Not yet applied to the portfolio. [Owner] chose and wrote the copy, [Claude] built the mockup.
 - 2026-12-17: Homepage paste-in code written and tested against the live homepage. [Claude] wrote it; [Owner] applies it to the portfolio.
+- 2026-12-17: Keyline added to the portfolio homepage (portfolio commit 382d2c0), a one-time exception to the don't-touch rule, with explicit owner permission. Case study stays noindex. [Owner] approved, [Claude] implemented and verified live.
