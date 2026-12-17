@@ -202,3 +202,30 @@
   .cs-steps { grid-template-columns: 1fr; }
   .cs-steps li, .cs-steps li + li { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--cs-line); }
 }
+
+/* ---------- Live demos ---------- */
+.cs-live { margin: 0; border: 1px solid var(--cs-line); border-radius: var(--cs-radius); background: var(--cs-card); overflow: hidden; }
+.cs-live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-bottom: 1px solid var(--cs-line); }
+.cs-live-bar p { margin: 0; flex: 1 1 320px; font-size: 15px; line-height: 1.5; }
+.cs-live-bar .cs-toggle { margin: 0; }
+.cs-live-tag { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--mono, "Geist Mono", monospace); letter-spacing: .08em; text-transform: uppercase; color: #22613a; }
+.cs-live-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2f8a4f; }
+.cs-live .cs-frame { display: block; width: 100%; border: 0; background: #f3f4f6; }
+.cs-live > figcaption { padding: 10px 16px; border-top: 1px solid var(--cs-line); font-size: 14.5px; }
+.cs-live-mobile { display: none; }
+.cs-decision .cs-live { margin-top: 24px; }
+@media (max-width: 760px) {
+  .cs-live-accent .cs-frame { height: 660px; }
+  .cs-live-app .cs-frame { display: none; }
+  .cs-live-app .cs-live-mobile { display: block; border-top: 0; }
+}
+
+/* ---------- Keyboard recording ---------- */
+.cs-video-wrap { position: relative; }
+.cs-video video { display: block; width: 100%; height: auto; border: 1px solid var(--cs-line); border-radius: var(--cs-radius); background: #fff; }
+.cs-video-toggle { position: absolute; right: 12px; bottom: 12px; font: 500 13.5px Manrope, sans-serif; padding: 6px 12px; border-radius: 6px; border: 1px solid rgb(0 0 0 / .15); background: rgb(255 255 255 / .92); color: var(--cs-ink); cursor: pointer; }
+.cs-video-toggle:focus-visible { outline: 2px solid var(--cs-ink); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .cs-live-app .cs-live-bar .link { display: none; }
+  .cs-video figcaption::after { content: none; }
+}

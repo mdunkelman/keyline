@@ -42,6 +42,7 @@
 
   // Light / dark toggles swap the screenshots that have a dark capture.
   document.querySelectorAll('.cs-toggle').forEach((group) => {
+    if (group.closest('.cs-live')) return // live demos have their own handler below
     const scope = group.closest('.cs-decision, .cs-shot, section')
     group.querySelectorAll('button').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -59,32 +60,6 @@
     })
   })
 
-  // Live demos load only when their panel is opened.
-  document.querySelectorAll('details.cs-extra').forEach((d) => {
-    d.addEventListener('toggle', () => {
-      const frame = d.querySelector('iframe[data-src]')
-      if (d.open && frame && !frame.getAttribute('src')) frame.src = frame.dataset.src
-    })
-  })
-
-  // Button playground. Storybook's URL args need `!true` / `!false` for booleans;
-  // a bare "false" is a non-empty string and would disable the button.
-  const variant = document.getElementById('cs-variant')
-  const size = document.getElementById('cs-size')
-  const disabled = document.getElementById('cs-disabled')
-  const frame = document.getElementById('cs-play')
-  const code = document.getElementById('cs-code')
-  if (variant && size && disabled && frame && code) {
-    const base = '/keyline/storybook/iframe.html?id=components-button--playground&viewMode=story'
-    const sync = () => {
-      const args = `variant:${variant.value};size:${size.value};isDisabled:!${disabled.checked}`
-      frame.dataset.src = `${base}&args=${args}`
-      if (frame.getAttribute('src')) frame.src = frame.dataset.src
-      code.textContent = `<Button variant="${variant.value}" size="${size.value}"${disabled.checked ? ' isDisabled' : ''}>Save changes</Button>`
-    }
-    ;[variant, size, disabled].forEach((c) => c.addEventListener('change', sync))
-    sync()
-  }
 })()
 
 // Open any screenshot at full size (useful on phones, where wide UI shots are small).
@@ -99,4 +74,46 @@ document.querySelectorAll('.cs-shot img, .cs-hero-figure img').forEach((img) => 
   a.addEventListener('click', () => { a.href = img.currentSrc || img.src })
   img.replaceWith(a)
   a.append(img)
+})
+
+// Live demos: real Storybook stories and the Console, loaded lazily by the browser.
+document.querySelectorAll('.cs-live').forEach((fig) => {
+  const frame = fig.querySelector('iframe')
+  if (!frame) return
+  const src = (theme) => {
+    if (fig.dataset.src) return fig.dataset.src
+    const args = fig.dataset.args ? `&args=${fig.dataset.args}` : ''
+    return `/keyline/storybook/iframe.html?id=${fig.dataset.story}&viewMode=story&globals=theme:${theme}${args}`
+  }
+  frame.src = src('light')
+  fig.querySelectorAll('[data-live-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      fig.querySelectorAll('[data-live-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
+      frame.src = src(btn.dataset.liveTheme)
+    })
+  })
+})
+
+// Keyboard recording: plays only while visible, never for reduced motion, and can be paused.
+document.querySelectorAll('.cs-video').forEach((fig) => {
+  const video = fig.querySelector('video')
+  const toggle = fig.querySelector('.cs-video-toggle')
+  if (!video || !toggle) return
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let paused = reduce
+  const sync = () => {
+    toggle.textContent = paused ? 'Play' : 'Pause'
+    toggle.setAttribute('aria-pressed', String(paused))
+  }
+  sync()
+  toggle.addEventListener('click', () => {
+    paused = !paused
+    if (paused) video.pause()
+    else video.play().catch(() => {})
+    sync()
+  })
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !paused) video.play().catch(() => {})
+    else video.pause()
+  }, { threshold: 0.4 }).observe(video)
 })
