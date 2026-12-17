@@ -64,3 +64,4 @@
 - Screenshots now open in the same in-page image dialog as the other portfolio case studies (same markup, zoom controls and styles), not in a new tab. Images are keyboard-operable (Enter/Space), Escape or the backdrop closes, and focus returns to the image.
 - Trimmed the case study at the owner's request: removed the API conventions table (now one sentence in the Components intro), the Create identity screenshot and the Figma DataTable image. The Figma Button image is now a single, width-capped figure.
 - Second trim: the live Button demo now stands alone (the Storybook docs screenshot is gone; its link goes to the Button docs page), and the Figma counts table became one sentence in that chapter's intro.
+- Replaced the low-res Figma images with the owner's 2x exports (Identities, Button) and added the Figma Color foundations page (cropped above status colors) in place of a variables-panel screenshot.
