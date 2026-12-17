@@ -107,11 +107,26 @@ export const Tokens = meta.story({
             ))}
           </div>
         </Section>
-        <Section title="Primitive ramps" description="Raw values. Never referenced by components.">
+        <Section
+          title="Primitive ramps"
+          description="Raw values, never referenced by components. Two ramps are neutral and four carry meaning: the whole palette, with each hue given one job."
+        >
           <div className="flex flex-col gap-2">
-            {(['gray', 'ink', 'orange', 'red', 'green', 'blue'] as const).map((ramp) => (
+            {(
+              [
+                ['gray', 'Neutral'],
+                ['ink', 'Accent'],
+                ['green', 'Success'],
+                ['orange', 'Warning'],
+                ['red', 'Danger'],
+                ['blue', 'Info'],
+              ] as const
+            ).map(([ramp, job]) => (
               <div key={ramp} className="flex items-center gap-3">
-                <code className="w-20 font-mono text-xs text-fg-muted">{ramp}</code>
+                <div className="flex w-24 shrink-0 flex-col">
+                  <span className="text-xs font-medium text-fg">{job}</span>
+                  <code className="font-mono text-2xs text-fg-muted">{ramp}</code>
+                </div>
                 <div className="flex flex-1 overflow-hidden rounded-md border border-line">
                   {(ramp === 'gray'
                     ? [0, 25, 50, 100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 925, 950, 1000]

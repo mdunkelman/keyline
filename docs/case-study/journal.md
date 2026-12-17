@@ -71,3 +71,4 @@
   - "Why monochrome?" opens with the amber first pass, labels the pair "First pass · Amber" and "Shipped · Monochrome Ink" with color chips, and shows them side by side, cropped to the button and warning.
   - Selection before/after cropped to the four rows around the selection and placed side by side.
   - Figma Identities image removed (it duplicated the Console screenshot); the intro mentions the rebuilt screen instead.
+- Color range: the Storybook Color page's primitive ramps now carry their job (Neutral, Accent, Success, Warning, Danger, Info), and that section leads the Foundations chapter as "The whole palette". "Why monochrome?" adds first-pass vs shipped palette rows built from the real token values (graphite + amber, then gray + ink); git history confirms the four status ramps are byte-identical across both builds. The Figma Color crop now shows accent and status instead of surfaces.

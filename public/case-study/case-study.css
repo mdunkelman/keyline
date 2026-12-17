@@ -243,3 +243,15 @@
 @media (min-width: 761px) { .cs-compare-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 .cs-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 500 12px var(--mono, "Geist Mono", monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--cs-ink); }
 .cs-chip i { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+
+/* First pass vs shipped palette */
+.cs-palettes { margin: 4px 0 22px; }
+.cs-pal-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr) 128px; gap: 18px; align-items: end; padding: 14px 0; border-top: 1px solid var(--cs-line); }
+.cs-pal-row .cs-chip { margin: 0 0 4px; }
+.cs-pal span { display: block; margin-bottom: 7px; font: 500 11px var(--mono, "Geist Mono", monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-ramp { display: flex; height: 24px; border-radius: 5px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.cs-ramp i { flex: 1; }
+.cs-dots { display: flex; gap: 6px; }
+.cs-dots i { width: 24px; height: 24px; border-radius: 5px; }
+.cs-palettes figcaption { border-top: 1px solid var(--cs-line); padding-top: 10px; }
+@media (max-width: 760px) { .cs-pal-row { grid-template-columns: 1fr; gap: 10px; } }
