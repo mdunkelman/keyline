@@ -137,7 +137,7 @@
 
 /* Layout fixes found in rendered review */
 .v7-heading p + p { margin-top: 14px; }
-@media (min-width: 1101px) { .case-hero .case-meta, .case-hero .case-dek { max-width: calc(100% - 230px); } }
+/* (hero width cap removed: layout is centered, see "Centered layout" below) */
 .cs-native img { max-width: 864px; margin-inline: auto; }
 .cs-native figcaption { max-width: 864px; margin-inline: auto; }
 .cs-extra > summary { justify-content: flex-start; align-items: baseline; }
@@ -157,3 +157,24 @@
   .conclusion-grid > [data-span] { grid-column: auto; }
 }
 @media (min-width: 761px) { .conclusion-grid > [data-span="wide"] { grid-column: 2 / -1; } }
+
+/* ---------- Centered layout ----------
+   One centered column for hero, sections and reflection. The full chapter nav
+   sits in the right margin only where it fits (>=1680px); between 1200 and
+   1679px it collapses to a numbered rail. */
+.case-hero.shell, .cs-hero-figure, .v7-story, .case-conclusion > .shell, .next-project > .shell {
+  width: min(1120px, calc(100% - 64px)) !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (max-width: 800px) {
+  .case-hero.shell, .cs-hero-figure, .v7-story, .case-conclusion > .shell, .next-project > .shell { width: calc(100% - 32px) !important; }
+}
+@media (min-width: 1200px) and (max-width: 1679px) {
+  .case-hero.shell, .cs-hero-figure, .v7-story, .case-conclusion > .shell, .next-project > .shell { width: min(1120px, calc(100% - 200px)) !important; }
+  .chapter-nav { width: auto !important; padding: 10px 8px !important; right: 20px !important; }
+  .chapter-nav::before { content: none !important; }
+  .chapter-nav-links a { font-size: 0 !important; gap: 0 !important; }
+  .chapter-nav-links a span { font-size: 11.5px !important; }
+}
