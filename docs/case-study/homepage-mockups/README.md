@@ -2,7 +2,11 @@
 
 Mockups for adding Keyline to the portfolio homepage (mdunkelman.github.io). Nothing here has been applied to the live portfolio. Each `mockup.js` injects markup and CSS into the live homepage in memory with Playwright and saves screenshots to `out/`. Run it with `node mockup.js` from a folder where `playwright` resolves.
 
-## independent-full-scale/ (current choice)
+## final/ (approved direction)
+
+The independent-full-scale layout with thumbnail option B: a light gray panel (#e7e6e2), the image filling the full width of the thumbnail, and a softer shadow. Description: "A self-directed exploration of code-first design systems, from visual foundations to working components." Not yet applied to the portfolio.
+
+## independent-full-scale/
 
 The existing homepage, unchanged, with a separate Independent Work section under the PTC case studies: a thin rule and label, then Keyline as a regular project card using the site's own `.home-project` markup and styles. The thumbnail, title, description and spacing match the PTC cards at every width (measured against SSO). The image is on the left and the text on the right, with a dark thumbnail panel. On mobile it stacks text then image, like the other cards.
 
