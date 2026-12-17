@@ -345,3 +345,4 @@ Measured 2026-12-16 on `main` unless noted. Source: `docs/case-study/metrics.md`
 - 2026-12-17: Homepage mockups saved: the existing layout plus a compact Independent Work row (current choice), and the 2–3 grid kept for later. Nothing applied to the portfolio. [Owner] directed and chose, [Claude] built the mockups.
 - 2026-12-17: Homepage mockup updated: Keyline uses the same card scale as the PTC case studies in its own Independent Work section. Nothing applied to the portfolio. [Owner] directed, [Claude] built the mockup.
 - 2026-12-17: Homepage mockup approved in direction: Keyline at PTC card scale with a light gray thumbnail and a shorter description. Not yet applied to the portfolio. [Owner] chose and wrote the copy, [Claude] built the mockup.
+- 2026-12-17: Homepage paste-in code written and tested against the live homepage. [Claude] wrote it; [Owner] applies it to the portfolio.
