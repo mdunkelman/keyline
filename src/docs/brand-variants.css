@@ -1,0 +1,133 @@
+/*
+ * Docs only, not shipped: alternative brand accents from the palette study
+ * (explorations/palettes, study 2: six accents on one neutral foundation).
+ * Each one replaces only the --kl-brand-* layer, as brand.css describes.
+ * Used by the Foundations/Accent switcher story.
+ */
+
+/* Semantic accent tokens resolve where they are declared, so a scoped brand
+   re-declares them (the dark theme block in semantic.css does the same). */
+[data-brand] {
+  --color-accent: var(--kl-brand-accent);
+  --color-accent-hover: var(--kl-brand-accent-hover);
+  --color-accent-pressed: var(--kl-brand-accent-pressed);
+  --color-on-accent: var(--kl-brand-on-accent);
+  --color-accent-subtle: var(--kl-brand-accent-subtle);
+  --color-accent-subtle-hover: var(--kl-brand-accent-subtle-hover);
+  --color-accent-line: var(--kl-brand-accent-line);
+  --color-accent-text: var(--kl-brand-accent-text);
+  --color-focus: var(--kl-brand-focus);
+}
+[data-brand]:not([data-brand="ink"]) {
+  --kl-brand-accent-subtle-hover: color-mix(in oklab, var(--kl-brand-accent-subtle), var(--kl-brand-accent) 10%);
+}
+
+[data-brand="indigo"] {
+  --kl-brand-accent: #3b34ba;
+  --kl-brand-accent-hover: #3022a9;
+  --kl-brand-accent-pressed: #270798;
+  --kl-brand-on-accent: #ffffff;
+  --kl-brand-accent-subtle: #f3f5fe;
+  --kl-brand-accent-line: #c0caff;
+  --kl-brand-accent-text: #5a62d2;
+  --kl-brand-focus: #3b34ba;
+}
+[data-theme="dark"] [data-brand="indigo"],
+[data-theme="dark"][data-brand="indigo"] {
+  --kl-brand-accent: #7e8bfe;
+  --kl-brand-accent-hover: #909fff;
+  --kl-brand-accent-pressed: #6d78ea;
+  --kl-brand-on-accent: #111213;
+  --kl-brand-accent-subtle: #1e223a;
+  --kl-brand-accent-line: #40477f;
+  --kl-brand-accent-text: #8795f7;
+  --kl-brand-focus: #7e8bfe;
+}
+
+[data-brand="cobalt"] {
+  --kl-brand-accent: #046eda;
+  --kl-brand-accent-hover: #0160c1;
+  --kl-brand-accent-pressed: #0252a7;
+  --kl-brand-on-accent: #ffffff;
+  --kl-brand-accent-subtle: #f1f6fe;
+  --kl-brand-accent-line: #aed0fe;
+  --kl-brand-accent-text: #186cce;
+  --kl-brand-focus: #046eda;
+}
+[data-theme="dark"] [data-brand="cobalt"],
+[data-theme="dark"][data-brand="cobalt"] {
+  --kl-brand-accent: #509cfe;
+  --kl-brand-accent-hover: #70adfe;
+  --kl-brand-accent-pressed: #3988ed;
+  --kl-brand-on-accent: #111213;
+  --kl-brand-accent-subtle: #15253a;
+  --kl-brand-accent-line: #284e7f;
+  --kl-brand-accent-text: #5ea0f6;
+  --kl-brand-focus: #509cfe;
+}
+
+[data-brand="iris"] {
+  --kl-brand-accent: #7f4ccc;
+  --kl-brand-accent-hover: #713cbb;
+  --kl-brand-accent-pressed: #632bab;
+  --kl-brand-on-accent: #ffffff;
+  --kl-brand-accent-subtle: #f7f4fe;
+  --kl-brand-accent-line: #d4c2ff;
+  --kl-brand-accent-text: #8058c4;
+  --kl-brand-focus: #7f4ccc;
+}
+[data-theme="dark"] [data-brand="iris"],
+[data-theme="dark"][data-brand="iris"] {
+  --kl-brand-accent: #b491f9;
+  --kl-brand-accent-hover: #c1a5fe;
+  --kl-brand-accent-pressed: #a17ee4;
+  --kl-brand-on-accent: #111213;
+  --kl-brand-accent-subtle: #271f37;
+  --kl-brand-accent-line: #534274;
+  --kl-brand-accent-text: #a88ce3;
+  --kl-brand-focus: #b491f9;
+}
+
+[data-brand="spruce"] {
+  --kl-brand-accent: #02667a;
+  --kl-brand-accent-hover: #045668;
+  --kl-brand-accent-pressed: #014857;
+  --kl-brand-on-accent: #ffffff;
+  --kl-brand-accent-subtle: #e8f9ff;
+  --kl-brand-accent-line: #a6d7e6;
+  --kl-brand-accent-text: #20778c;
+  --kl-brand-focus: #02667a;
+}
+[data-theme="dark"] [data-brand="spruce"],
+[data-theme="dark"][data-brand="spruce"] {
+  --kl-brand-accent: #50c2df;
+  --kl-brand-accent-hover: #62d2f0;
+  --kl-brand-accent-pressed: #38afcc;
+  --kl-brand-on-accent: #111213;
+  --kl-brand-accent-subtle: #0f282f;
+  --kl-brand-accent-line: #1f5563;
+  --kl-brand-accent-text: #51adc5;
+  --kl-brand-focus: #50c2df;
+}
+
+[data-brand="amber"] {
+  --kl-brand-accent: #e7a60d;
+  --kl-brand-accent-hover: #f6b52d;
+  --kl-brand-accent-pressed: #d09509;
+  --kl-brand-on-accent: #111213;
+  --kl-brand-accent-subtle: #fef4e4;
+  --kl-brand-accent-line: #ecc88d;
+  --kl-brand-accent-text: #906601;
+  --kl-brand-focus: #151617;
+}
+[data-theme="dark"] [data-brand="amber"],
+[data-theme="dark"][data-brand="amber"] {
+  --kl-brand-accent: #fab82f;
+  --kl-brand-accent-hover: #fecc75;
+  --kl-brand-accent-pressed: #e5a50c;
+  --kl-brand-on-accent: #111213;
+  --kl-brand-accent-subtle: #302107;
+  --kl-brand-accent-line: #664700;
+  --kl-brand-accent-text: #ca9425;
+  --kl-brand-focus: #fab82f;
+}
