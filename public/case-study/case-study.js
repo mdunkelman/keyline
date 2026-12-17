@@ -26,7 +26,7 @@
       const last = sections.at(-1)
       nav.classList.toggle(
         'is-visible',
-        Boolean(first && last && first.getBoundingClientRect().top < 220 && last.getBoundingClientRect().bottom > 180),
+        Boolean(first && last && first.getBoundingClientRect().top < 220 && last.getBoundingClientRect().bottom > Math.max(180, nav.getBoundingClientRect().bottom)),
       )
       anchors.forEach((a, i) => {
         a.classList.toggle('is-active', i === active)
